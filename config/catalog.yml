@@ -37,6 +37,13 @@ games:
       en: "Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code."
       fr: "Petit duel de stratégie en temps réel, en ligne ou en solo contre une IA, tout le visuel dessiné par le code."
 tools:
+  - repo: project-adn
+    name: ADN
+    href: /adn/
+    tags: [Rust, Bevy, Browser, Android]
+    description:
+      en: "A lab where life forms with a made-up DNA drift, fuse and mutate under random rays. Watch, tune, speed up time."
+      fr: "Un laboratoire où des formes de vie à l'ADN inventé dérivent, fusionnent et mutent sous des rayons aléatoires. Observez, réglez, accélérez le temps."
   - repo: direct-cast
     name: Direct Cast
     href: /direct-cast/
