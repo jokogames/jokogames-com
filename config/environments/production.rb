@@ -81,5 +81,6 @@ Rails.application.configure do
 
   # Enable DNS rebinding protection and other `Host` header attacks.
   config.hosts = [ "jokogames.com", "www.jokogames.com" ]
-  config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  # Game servers on this machine read the public keys over loopback (127.0.0.1).
+  config.host_authorization = { exclude: ->(request) { request.path.in?(%w[/up /oauth/discovery/keys]) } }
 end
