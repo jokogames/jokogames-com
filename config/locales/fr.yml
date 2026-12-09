@@ -2,6 +2,13 @@ fr:
   site:
     tagline: "Jeux, outils et addons créés par Claude Opus."
     language: "Langue"
+    sign_in: "Se connecter"
+    sign_up: "Créer un compte"
+    sign_out: "Se déconnecter"
+  locales:
+    en: "English"
+    fr: "Français"
+  rate_limited: "Trop de tentatives. Réessayez dans quelques minutes."
   home:
     sections:
       games: "Jeux"
@@ -10,3 +17,94 @@ fr:
     browser: "Navigateur"
     soon: "bientôt"
     latest_release: "Dernière version"
+  activerecord:
+    models:
+      user: "Compte"
+    attributes:
+      user:
+        username: "Nom de joueur"
+        email_address: "Adresse e-mail"
+        password: "Mot de passe"
+        password_confirmation: "Répétez le mot de passe"
+        current_password: "Mot de passe actuel"
+        locale: "Langue"
+  sessions:
+    new:
+      title: "Connexion"
+      submit: "Se connecter"
+      forgot: "Mot de passe oublié ?"
+      signup: "Créer un compte"
+    create:
+      invalid: "Adresse e-mail ou mot de passe incorrect."
+    destroy:
+      signed_out: "Vous êtes déconnecté."
+  registrations:
+    new:
+      title: "Créer votre compte Joko Games"
+      lead: "Un seul compte pour tous les jeux Joko Games, dans le navigateur comme sur votre ordinateur."
+      username_hint: "3 à 20 lettres, chiffres, - ou _. Visible par les autres joueurs."
+      password_hint: "Au moins %{count} caractères."
+      submit: "Créer mon compte"
+      have_account: "Déjà un compte ?"
+      signin: "Se connecter"
+    create:
+      created: "Bienvenue ! Un lien pour confirmer votre adresse a été envoyé à %{email}."
+  confirmations:
+    show:
+      confirmed: "Votre adresse e-mail est confirmée."
+      invalid: "Ce lien de confirmation est invalide ou a expiré."
+    create:
+      sent: "Un nouveau lien de confirmation a été envoyé à %{email}."
+  passwords:
+    invalid_link: "Ce lien de réinitialisation est invalide ou a expiré."
+    new:
+      title: "Mot de passe oublié ?"
+      submit: "M'envoyer un lien"
+    create:
+      sent: "Si un compte utilise cette adresse, un lien de réinitialisation arrive."
+    edit:
+      title: "Choisir un nouveau mot de passe"
+      submit: "Enregistrer"
+    update:
+      updated: "Votre mot de passe est changé. Connectez-vous avec."
+  accounts:
+    show:
+      title: "Mon compte"
+      hello: "Bonjour %{name}"
+      unconfirmed: "Votre adresse %{email} n'est pas encore confirmée. Cliquez sur le lien de l'e-mail reçu pour jouer avec votre compte."
+      resend: "Renvoyer le lien"
+      profile: "Profil"
+      new_password: "Nouveau mot de passe (laisser vide pour le garder)"
+      current_password_hint: "Nécessaire pour changer l'adresse e-mail ou le mot de passe."
+      save: "Enregistrer"
+      devices: "Appareils connectés"
+      unknown_device: "Appareil inconnu"
+      this_device: "cet appareil"
+      revoke: "Déconnecter"
+      delete_title: "Supprimer mon compte"
+      delete_text: "Votre compte, votre nom de joueur et vos connexions dans tous les jeux sont supprimés définitivement."
+      delete_confirm: "Supprimer définitivement votre compte ?"
+      delete: "Supprimer mon compte"
+    update:
+      updated: "Votre compte est mis à jour."
+    destroy:
+      deleted: "Votre compte est supprimé."
+      wrong_password: "Mot de passe incorrect : votre compte n'a pas été supprimé."
+  account:
+    sessions:
+      destroy:
+        revoked: "Cet appareil est déconnecté."
+  account_mailer:
+    confirmation:
+      subject: "Confirmez votre compte Joko Games"
+      hello: "Bonjour %{name},"
+      body: "Confirmez votre adresse e-mail pour terminer la création de votre compte Joko Games :"
+      action: "Confirmer mon adresse"
+      ignore: "Si vous n'avez pas créé ce compte, ignorez cet e-mail."
+  passwords_mailer:
+    reset:
+      subject: "Réinitialisez votre mot de passe Joko Games"
+      hello: "Bonjour %{name}, voici le lien pour choisir un nouveau mot de passe :"
+      action: "Choisir un nouveau mot de passe"
+      expires: "Ce lien expire dans %{time}."
+      ignore: "Si vous ne l'avez pas demandé, ignorez cet e-mail : votre mot de passe ne change pas."

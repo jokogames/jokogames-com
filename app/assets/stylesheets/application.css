@@ -93,3 +93,42 @@ a.card[href]:hover {
 
 footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; text-align: center; }
 footer a { color: inherit; }
+
+/* Header links and account pages. */
+.topbar .brand { margin-right: auto; font-weight: 900; letter-spacing: .06em; text-decoration: none;
+  background: linear-gradient(90deg, var(--pink), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topbar .user { display: flex; gap: .9rem; align-items: center; font-size: .9rem; }
+.topbar a { color: var(--text); text-decoration: none; }
+.topbar a.pill { border: 1px solid var(--pink); border-radius: 99px; padding: .2rem .8rem; color: var(--pink); }
+button.link { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0; }
+h1.page { font-size: 1.8rem; margin: 1rem 0 1.5rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+.panel.narrow { max-width: 29rem; margin: 2rem auto; }
+.panel.warn { border-color: #ffd27a; }
+.panel.danger { border-color: var(--red); }
+.panel h2 { margin-top: 0; }
+.lead { color: var(--muted); margin-bottom: 1rem; }
+.form { display: grid; gap: .35rem; max-width: 26rem; }
+.form > * { min-width: 0; }
+.form label { font-size: .85rem; color: var(--muted); margin-top: .6rem; }
+.form small { color: var(--muted); font-size: .78rem; }
+.form input, .form select {
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
+  padding: .55rem .7rem; font: inherit;
+}
+.form input:focus, .form select:focus { outline: 2px solid var(--cyan); border-color: transparent; }
+input[type=submit], button.secondary, button.danger, input.danger {
+  margin-top: 1rem; justify-self: start; cursor: pointer; font: inherit; font-weight: 600;
+  border: 0; border-radius: 8px; padding: .55rem 1.1rem; color: var(--bg);
+  background: linear-gradient(90deg, var(--pink), var(--cyan));
+}
+button.secondary { background: none; color: var(--cyan); border: 1px solid var(--cyan); margin-top: .5rem; }
+input.danger { background: var(--red); }
+.links { margin-top: 1.2rem; font-size: .9rem; color: var(--muted); }
+.errors { color: var(--red); margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .9rem; }
+.devices { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.devices li { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+.devices small { color: var(--muted); }
+.devices em { color: var(--lime); font-size: .85rem; }
+.devices form { margin-left: auto; }
+.devices button.secondary { margin-top: 0; }

@@ -2,6 +2,13 @@ en:
   site:
     tagline: "Games, tools and addons crafted by Claude Opus."
     language: "Language"
+    sign_in: "Sign in"
+    sign_up: "Create an account"
+    sign_out: "Sign out"
+  locales:
+    en: "English"
+    fr: "Français"
+  rate_limited: "Too many attempts. Try again in a few minutes."
   home:
     sections:
       games: "Games"
@@ -10,3 +17,94 @@ en:
     browser: "Browser"
     soon: "soon"
     latest_release: "Latest release"
+  activerecord:
+    models:
+      user: "Account"
+    attributes:
+      user:
+        username: "Player name"
+        email_address: "Email address"
+        password: "Password"
+        password_confirmation: "Repeat the password"
+        current_password: "Current password"
+        locale: "Language"
+  sessions:
+    new:
+      title: "Sign in"
+      submit: "Sign in"
+      forgot: "Forgot your password?"
+      signup: "Create an account"
+    create:
+      invalid: "Wrong email address or password."
+    destroy:
+      signed_out: "You are signed out."
+  registrations:
+    new:
+      title: "Create your Joko Games account"
+      lead: "One account for every Joko Games game, in the browser and on your computer."
+      username_hint: "3 to 20 letters, digits, - or _. Shown to other players."
+      password_hint: "At least %{count} characters."
+      submit: "Create my account"
+      have_account: "Already have an account?"
+      signin: "Sign in"
+    create:
+      created: "Welcome! We sent a link to %{email} to confirm your address."
+  confirmations:
+    show:
+      confirmed: "Your email address is confirmed."
+      invalid: "This confirmation link is invalid or has expired."
+    create:
+      sent: "We sent a new confirmation link to %{email}."
+  passwords:
+    invalid_link: "This password reset link is invalid or has expired."
+    new:
+      title: "Forgot your password?"
+      submit: "Email me a reset link"
+    create:
+      sent: "If an account uses this address, a reset link is on its way."
+    edit:
+      title: "Choose a new password"
+      submit: "Save"
+    update:
+      updated: "Your password is changed. Sign in with it."
+  accounts:
+    show:
+      title: "My account"
+      hello: "Hello %{name}"
+      unconfirmed: "Your address %{email} is not confirmed yet. Click the link in the email we sent you to play with your account."
+      resend: "Send the link again"
+      profile: "Profile"
+      new_password: "New password (leave empty to keep it)"
+      current_password_hint: "Needed to change the email address or the password."
+      save: "Save"
+      devices: "Signed-in devices"
+      unknown_device: "Unknown device"
+      this_device: "this device"
+      revoke: "Sign out"
+      delete_title: "Delete my account"
+      delete_text: "Your account, your player name and your sign-ins in every game are deleted for good."
+      delete_confirm: "Delete your account for good?"
+      delete: "Delete my account"
+    update:
+      updated: "Your account is updated."
+    destroy:
+      deleted: "Your account is deleted."
+      wrong_password: "Wrong password: your account was not deleted."
+  account:
+    sessions:
+      destroy:
+        revoked: "That device is signed out."
+  account_mailer:
+    confirmation:
+      subject: "Confirm your Joko Games account"
+      hello: "Hello %{name},"
+      body: "Confirm your email address to finish creating your Joko Games account:"
+      action: "Confirm my address"
+      ignore: "If you didn't create this account, ignore this email."
+  passwords_mailer:
+    reset:
+      subject: "Reset your Joko Games password"
+      hello: "Hello %{name}, here is the link to choose a new password:"
+      action: "Choose a new password"
+      expires: "This link expires in %{time}."
+      ignore: "If you didn't ask for it, ignore this email: your password stays the same."

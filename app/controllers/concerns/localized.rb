@@ -1,5 +1,5 @@
-# Picks the language of each request: the visitor's saved choice (cookie set by the FR/EN switch),
-# then the browser's Accept-Language header, then English.
+# Picks the language of each request: the signed-in player's saved language, then the visitor's
+# choice (cookie set by the FR/EN switch), then the browser's Accept-Language header, then English.
 module Localized
   extend ActiveSupport::Concern
 
@@ -15,7 +15,11 @@ module Localized
     end
 
     def detected_locale
-      supported(cookies[COOKIE]) || browser_locale || I18n.default_locale
+      supported(authenticated_user&.locale) || supported(cookies[COOKIE]) || browser_locale || I18n.default_locale
+    end
+
+    def authenticated_user
+      resume_session&.user
     end
 
     # Accept-Language lists languages with optional weights: "fr-FR,fr;q=0.9,en;q=0.8".

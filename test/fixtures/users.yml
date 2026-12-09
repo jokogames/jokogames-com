@@ -1,0 +1,14 @@
+<% password_digest = BCrypt::Password.create("correct horse") %>
+
+one:
+  email_address: one@example.com
+  password_digest: <%= password_digest %>
+  username: PlayerOne
+  locale: en
+  confirmed_at: <%= 1.day.ago.to_fs(:db) %>
+
+two:
+  email_address: two@example.com
+  password_digest: <%= password_digest %>
+  username: joueur_deux
+  locale: fr
