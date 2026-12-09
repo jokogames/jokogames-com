@@ -106,6 +106,16 @@ GEM
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
+    doorkeeper (5.9.10)
+      railties (>= 5)
+    doorkeeper-device_authorization_grant (1.0.3)
+      doorkeeper (~> 5.5)
+    doorkeeper-jwt (0.4.5)
+      doorkeeper (>= 5.4)
+      jwt (>= 2.1)
+    doorkeeper-openid_connect (2.1.1)
+      doorkeeper (>= 5.5, < 7.0)
+      jwt (>= 2.5)
     drb (2.3.0)
     erb (6.0.7)
     erubi (1.13.1)
@@ -129,6 +139,8 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     json (3.2.0)
+    jwt (3.4.0)
+      base64
     language_server-protocol (3.17.0.6)
     lint_roller (1.1.0)
     logger (1.7.0)
@@ -327,6 +339,10 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
+  doorkeeper (~> 5.9)
+  doorkeeper-device_authorization_grant (~> 1.0)
+  doorkeeper-jwt (~> 0.4.5)
+  doorkeeper-openid_connect (~> 2.1)
   importmap-rails
   propshaft
   puma (>= 5.0)

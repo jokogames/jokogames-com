@@ -1,0 +1,11 @@
+<% content_for :title, t(".title") %>
+<section class="panel narrow">
+  <h1 class="page"><%= t(".title") %></h1>
+  <p class="lead"><%= t(".lead") %></p>
+  <%= form_with url: oauth_device_authorizations_authorize_path, class: "form" do |form| %>
+    <%= form.label :user_code, t(".user_code") %>
+    <%= form.text_field :user_code, value: params[:user_code], required: true, autofocus: true,
+          autocomplete: "one-time-code", autocapitalize: "characters", spellcheck: false, class: "code" %>
+    <%= form.submit t(".authorize") %>
+  <% end %>
+</section>

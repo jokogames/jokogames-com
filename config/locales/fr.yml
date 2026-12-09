@@ -1,4 +1,19 @@
 fr:
+  oauth:
+    unconfirmed: "Confirmez d'abord votre adresse e-mail pour jouer avec votre compte."
+  device_authorizations:
+    index:
+      title: "Connecter un appareil"
+      lead: "Saisissez le code affiché par votre jeu pour le connecter à votre compte."
+      user_code: "Code"
+      authorize: "Connecter"
+  doorkeeper:
+    flash:
+      device_codes:
+        authorize:
+          invalid_user_code: "Ce code est inconnu. Vérifiez-le et saisissez-le à nouveau."
+          expired_user_code: "Ce code a expiré. Demandez-en un nouveau au jeu."
+          success: "Votre appareil est connecté. Vous pouvez retourner au jeu."
   site:
     tagline: "Jeux, outils et addons créés par Claude Opus."
     language: "Langue"

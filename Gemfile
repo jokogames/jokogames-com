@@ -54,3 +54,8 @@ group :test do
 end
 
 gem "rails-i18n", "~> 8.1"
+
+gem "doorkeeper", "~> 5.9"
+gem "doorkeeper-openid_connect", "~> 2.1"
+gem "doorkeeper-jwt", "~> 0.4.5"
+gem "doorkeeper-device_authorization_grant", "~> 1.0"

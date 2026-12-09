@@ -1,4 +1,19 @@
 en:
+  oauth:
+    unconfirmed: "Confirm your email address first to play with your account."
+  device_authorizations:
+    index:
+      title: "Connect a device"
+      lead: "Type the code your game shows to sign it in to your account."
+      user_code: "Code"
+      authorize: "Connect"
+  doorkeeper:
+    flash:
+      device_codes:
+        authorize:
+          invalid_user_code: "This code is unknown. Check it and type it again."
+          expired_user_code: "This code has expired. Ask the game for a new one."
+          success: "Your device is connected. You can go back to the game."
   site:
     tagline: "Games, tools and addons crafted by Claude Opus."
     language: "Language"

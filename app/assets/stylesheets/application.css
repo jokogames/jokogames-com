@@ -132,3 +132,4 @@ input.danger { background: var(--red); }
 .devices em { color: var(--lime); font-size: .85rem; }
 .devices form { margin-left: auto; }
 .devices button.secondary { margin-top: 0; }
+.form input.code { font: 600 1.4rem/1 ui-monospace, monospace; letter-spacing: .25em; text-transform: uppercase; text-align: center; }

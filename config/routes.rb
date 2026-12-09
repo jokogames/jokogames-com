@@ -1,6 +1,18 @@
 Rails.application.routes.draw do
   root "home#show"
 
+  # Single sign-on for the games: OAuth 2 + OpenID Connect (discovery at
+  # /.well-known/openid-configuration, keys at /oauth/discovery/keys), and the device flow whose
+  # code players type at /activate.
+  use_doorkeeper do
+    skip_controllers :applications, :authorized_applications
+  end
+  use_doorkeeper_openid_connect
+  use_doorkeeper_device_authorization_grant do
+    controller device_authorizations: "device_authorizations"
+  end
+  get "activate", to: redirect { |_params, request| [ "/oauth/device", request.query_string.presence ].compact.join("?") }
+
   # Accounts: sign up, sign in, confirm the address, reset the password, manage the account.
   resource :registration, only: %i[ new create ], path: "signup", path_names: { new: "" }
   resource :session, only: %i[ new create destroy ], path: "login", path_names: { new: "" }
