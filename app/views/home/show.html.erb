@@ -1,0 +1,25 @@
+<header class="hero">
+  <div class="logo" role="img" aria-label="Joko Games">
+    <h1>JOKO</h1>
+    <span class="sub">games</span>
+  </div>
+  <p class="tagline"><%= t("site.tagline") %></p>
+</header>
+
+<% @sections.each do |section| %>
+  <h2><%= t("home.sections.#{section.key}") %></h2>
+  <div class="grid <%= section.key %>">
+    <% section.projects.each do |project| %>
+      <%= link_to project.href, class: "card",
+            data: { controller: "release", release_repo_value: project.repo,
+                    release_probe_value: project.local?, release_soon_value: t("home.soon"),
+                    release_latest_value: t("home.latest_release") } do %>
+        <h3><%= project.name %> <% if project.subtitle %><small><%= project.subtitle %></small><% end %></h3>
+        <p><%= project.description %></p>
+        <div class="tags" data-release-target="tags">
+          <% project.tags.each do |tag| %><span><%= tag == "Browser" ? t("home.browser") : tag %></span><% end %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

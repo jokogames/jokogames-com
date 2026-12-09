@@ -1,0 +1,95 @@
+/* Joko Games: dark neon look shared by every page. */
+:root {
+  --bg: #0b0b14;
+  --card: #14141f;
+  --line: #26263a;
+  --text: #ececf4;
+  --muted: #8a8aa3;
+  --pink: #ff8ad8;
+  --cyan: #7ae7ff;
+  --lime: #b6ff8a;
+  --red: #ff7a8a;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, #ff8ad81a, transparent 60%),
+    radial-gradient(50rem 40rem at 110% 10%, #7ae7ff14, transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding: 1rem 1.25rem 3rem;
+}
+main { max-width: 64rem; margin: 0 auto; }
+a { color: var(--cyan); }
+
+.topbar { max-width: 64rem; margin: 0 auto 2rem; display: flex; justify-content: flex-end; gap: 1rem; align-items: center; }
+.lang { display: flex; gap: .25rem; }
+form.inline { display: inline; }
+.lang button {
+  background: none; border: 1px solid var(--line); color: var(--muted);
+  font: inherit; font-size: .75rem; letter-spacing: .1em; padding: .15rem .5rem; border-radius: 99px; cursor: pointer;
+}
+.lang button.current { color: var(--text); border-color: var(--muted); }
+
+.flash { padding: .7rem 1rem; border-radius: 10px; margin-bottom: 1.5rem; border: 1px solid var(--line); background: var(--card); }
+.flash.alert { border-color: var(--red); }
+.flash.notice { border-color: var(--lime); }
+
+.hero { margin: 1rem 0 3.5rem; }
+.logo { display: inline-block; line-height: 1; }
+h1 {
+  font-size: clamp(3rem, 9vw, 4.6rem);
+  font-weight: 900;
+  letter-spacing: .06em;
+  background: linear-gradient(90deg, var(--pink), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.logo .sub {
+  display: block; text-align: right; margin-top: .15rem;
+  font-size: clamp(.85rem, 2.2vw, 1.1rem); letter-spacing: .45em; color: var(--muted);
+}
+.tagline { color: var(--muted); margin-top: .5rem; font-size: 1.1rem; }
+h2 {
+  font-size: .8rem; text-transform: uppercase; letter-spacing: .18em;
+  color: var(--muted); margin: 2.5rem 0 1rem;
+  display: flex; align-items: center; gap: .8rem;
+}
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.card {
+  position: relative; display: block; padding: 1.25rem 1.25rem 1.1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  color: inherit; text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.card::before {
+  content: ""; position: absolute; left: 1.25rem; top: 0; width: 2.5rem; height: 2px;
+  background: var(--accent); border-radius: 0 0 2px 2px;
+}
+a.card[href]:hover {
+  transform: translateY(-3px); border-color: var(--accent);
+  box-shadow: 0 10px 30px -12px var(--accent);
+}
+.card h3 { font-size: 1.1rem; display: flex; justify-content: space-between; gap: .5rem; }
+.card h3 small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+.card p { color: var(--muted); font-size: .93rem; margin-top: .4rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+.tags span {
+  font-size: .72rem; padding: .12rem .5rem; border-radius: 99px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.tags .ver {
+  margin-left: auto; color: var(--accent); border-color: currentColor;
+  font-variant-numeric: tabular-nums;
+}
+.card.soon { opacity: .5; cursor: default; }
+.card.soon h3::after { content: attr(data-soon); font-weight: 400; color: var(--muted); font-size: .8rem; }
+.games  { --accent: var(--pink); }
+.tools  { --accent: var(--cyan); }
+.addons { --accent: var(--lime); }
+
+footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; text-align: center; }
+footer a { color: inherit; }

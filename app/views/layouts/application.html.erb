@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title><%= content_for?(:title) ? "#{yield(:title)} · Joko Games" : "Joko Games" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= t("site.tagline") %>">
+    <meta name="application-name" content="Joko Games">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="topbar">
+      <div class="lang" aria-label="<%= t("site.language") %>">
+        <% I18n.available_locales.each do |locale| %>
+          <%= button_to locale.to_s.upcase, locale_path(locale), method: :patch,
+                class: ("current" if locale == I18n.locale), form_class: "inline",
+                lang: locale, "aria-current": (locale == I18n.locale) %>
+        <% end %>
+      </div>
+    </nav>
+
+    <main>
+      <% flash.each do |type, message| %>
+        <p class="flash <%= type %>"><%= message %></p>
+      <% end %>
+      <%= yield %>
+      <footer>Joko Games · <a href="https://github.com/jokogames">GitHub</a></footer>
+    </main>
+  </body>
+</html>

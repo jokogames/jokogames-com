@@ -1,0 +1,12 @@
+fr:
+  site:
+    tagline: "Jeux, outils et addons créés par Claude Opus."
+    language: "Langue"
+  home:
+    sections:
+      games: "Jeux"
+      tools: "Outils"
+      addons: "Addons World of Warcraft"
+    browser: "Navigateur"
+    soon: "bientôt"
+    latest_release: "Dernière version"
