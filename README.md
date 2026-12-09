@@ -17,6 +17,17 @@ bin/rubocop
 
 The projects on the home page are listed in `config/catalog.yml`, texts in `config/locales/`.
 
+## Single sign-on for the games
+
+OpenID Connect provider, issuer `https://jokogames.com` (discovery at `/.well-known/openid-configuration`,
+signing keys at `/oauth/discovery/keys`). Games are public clients using the authorization code flow
+with PKCE (native builds redirect to `http://127.0.0.1:<any port>/callback`, browser builds to their
+`/play/` page) or the device flow (code typed at `/activate`). Access tokens are RS256 JWTs carrying
+`sub`, `preferred_username` and `locale`; game servers verify them against the published keys.
+Clients are listed in `config/oauth_clients.yml`.
+
 ## Release
 
-Pushing to `main` runs lint, security scans and tests. Pushing a `v*` tag also publishes a GitHub release.
+Pushing to `main` runs lint, security scans and tests. Pushing a `v*` tag also deploys to
+jokogames.com (`deploy/deploy.sh`, which runs `deploy/remote.sh` on the server) and publishes a
+GitHub release. One-time setup of the CI's deploy key and secrets: `bash deploy/setup-ci.sh`.

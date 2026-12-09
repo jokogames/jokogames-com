@@ -1,5 +1,5 @@
 # One job per concern so each step shows on its own in the Actions tab.
-# A push to main checks the code; a v* tag also publishes a GitHub release (and, later, deploys).
+# A push to main checks the code; a v* tag also deploys to jokogames.com, then publishes a GitHub release.
 name: CI
 
 on:
@@ -64,10 +64,48 @@ jobs:
         env:
           RAILS_ENV: test
 
+  deploy:
+    name: Deploy to jokogames.com
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [lint, security, test]
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://jokogames.com/
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up the SSH key
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::DEPLOY_HOST and DEPLOY_SSH_KEY secrets are required (run deploy/setup-ci.sh)."
+            exit 1
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 15 "$DEPLOY_HOST" >> ~/.ssh/known_hosts
+      - name: Install the release on the server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: bash deploy/deploy.sh --host "$DEPLOY_HOST" --user "$DEPLOY_USER" --key ~/.ssh/deploy_key --version "${GITHUB_REF_NAME#v}"
+      - name: Check the live site
+        run: |
+          curl -fsS -o /dev/null https://jokogames.com/up
+          curl -fsS https://jokogames.com/.well-known/openid-configuration | grep -q '"issuer":"https://jokogames.com"'
+
   release:
     name: GitHub release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [lint, security, test]
+    needs: [deploy]
     runs-on: ubuntu-latest
     permissions:
       contents: write

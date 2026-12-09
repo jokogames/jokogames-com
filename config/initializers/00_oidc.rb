@@ -7,10 +7,13 @@ module Oidc
     ENV.fetch("OIDC_ISSUER") { Rails.env.production? ? "https://jokogames.com" : "http://localhost:3000" }
   end
 
-  # The private key, PEM. Production reads it from the server's environment file; elsewhere a key is
-  # made once and kept in tmp/ so tokens stay valid across restarts.
+  # The private key, PEM. Production reads the file named by OIDC_SIGNING_KEY_PATH (made once on the
+  # server by deploy/remote.sh); elsewhere a key is made once and kept in tmp/ so tokens stay valid
+  # across restarts.
   def self.signing_pem
-    @signing_pem ||= ENV["OIDC_SIGNING_KEY"].presence || local_pem
+    @signing_pem ||= ENV["OIDC_SIGNING_KEY"].presence ||
+      ENV["OIDC_SIGNING_KEY_PATH"].presence&.then { |path| File.read(path) } ||
+      local_pem
   end
 
   def self.signing_key = OpenSSL::PKey::RSA.new(signing_pem)
@@ -20,7 +23,7 @@ module Oidc
 
   def self.local_pem
     if Rails.env.production? && ENV["SECRET_KEY_BASE_DUMMY"].blank?
-      raise "OIDC_SIGNING_KEY is missing from the environment"
+      raise "OIDC_SIGNING_KEY_PATH is missing from the environment"
     end
 
     path = Rails.root.join("tmp/oidc_signing_key.pem")
