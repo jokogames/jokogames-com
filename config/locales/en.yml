@@ -14,6 +14,19 @@ en:
           invalid_user_code: "This code is unknown. Check it and type it again."
           expired_user_code: "This code has expired. Ask the game for a new one."
           success: "Your device is connected. You can go back to the game."
+  nav:
+    label: "Sections"
+    home: "Home"
+    games: "Games"
+    tools: "Tools"
+    addons: "Addons"
+    about: "About"
+    account: "My account"
+  footer:
+    sections: "Sections"
+    account: "Account"
+    activate: "Connect a device"
+    project: "Joko Games"
   site:
     tagline: "Games, tools and addons crafted by Claude Opus."
     language: "Language"
@@ -38,6 +51,19 @@ en:
       games: "Games"
       tools: "Tools"
       addons: "World of Warcraft addons"
+    intros:
+      games: "Play in the browser or download for Windows and Linux. Each game has its page, its releases and its updates."
+      tools: "Small programs for your PC, your streams or your curiosity."
+      addons: "Addons for World of Warcraft Retail, installed from CurseForge."
+    hero:
+      title: "Games made with code"
+      lead: "Games, tools and addons crafted by Claude Opus. Many play straight in your browser, and one Joko Games account works in all of them."
+      see_games: "See the games"
+    about:
+      title: "About"
+      body: "Joko Games gathers small projects written from scratch, mostly in Rust: games to play online or alone, desktop tools and World of Warcraft addons. Each one is open source and ships releases for Windows and Linux."
+      account: "A free Joko Games account lets you sign in to every game with the same player name, on the web, on your computer or on your phone."
+      github: "Everything is on GitHub"
     browser: "Browser"
     soon: "soon"
     latest_release: "Latest release"

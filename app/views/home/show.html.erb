@@ -1,25 +1,55 @@
-<header class="hero">
-  <div class="logo" role="img" aria-label="Joko Games">
-    <h1>JOKO</h1>
-    <span class="sub">games</span>
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1><%= t("home.hero.title") %></h1>
+    <p class="tagline"><%= t("home.hero.lead") %></p>
+    <p class="cta">
+      <%= link_to t("home.hero.see_games"), root_path(anchor: "games"), class: "button" %>
+      <% if authenticated? %>
+        <%= link_to t("nav.account"), account_path, class: "button ghost" %>
+      <% else %>
+        <%= link_to t("site.sign_up"), new_registration_path, class: "button ghost" %>
+      <% end %>
+    </p>
   </div>
-  <p class="tagline"><%= t("site.tagline") %></p>
-</header>
+  <ul class="stats">
+    <% @sections.each do |section| %>
+      <li><%= link_to root_path(anchor: section.key), class: section.key do %>
+        <strong><%= section.projects.size %></strong> <%= t("nav.#{section.key}") %>
+      <% end %></li>
+    <% end %>
+  </ul>
+</section>
 
 <% @sections.each do |section| %>
-  <h2 id="<%= section.key %>"><%= t("home.sections.#{section.key}") %></h2>
-  <div class="grid <%= section.key %>">
-    <% section.projects.each do |project| %>
-      <%= link_to project.href, class: "card",
-            data: { controller: "release", release_repo_value: project.repo,
-                    release_probe_value: project.local?, release_soon_value: t("home.soon"),
-                    release_latest_value: t("home.latest_release") } do %>
-        <h3><%= project.name %> <% if project.subtitle %><small><%= project.subtitle %></small><% end %></h3>
-        <p><%= project.description %></p>
-        <div class="tags" data-release-target="tags">
-          <% project.tags.each do |tag| %><span><%= tag == "Browser" ? t("home.browser") : tag %></span><% end %>
-        </div>
+  <section class="section" id="<%= section.key %>">
+    <header class="section-head">
+      <h2><%= t("home.sections.#{section.key}") %></h2>
+      <p><%= t("home.intros.#{section.key}") %></p>
+    </header>
+    <div class="grid <%= section.key %>">
+      <% section.projects.each do |project| %>
+        <%= link_to project.href, class: "card",
+              data: { controller: "release", release_repo_value: project.repo,
+                      release_probe_value: project.local?, release_soon_value: t("home.soon"),
+                      release_latest_value: t("home.latest_release") } do %>
+          <h3><%= project.name %> <% if project.subtitle %><small><%= project.subtitle %></small><% end %></h3>
+          <p><%= project.description %></p>
+          <div class="tags" data-release-target="tags">
+            <% project.tags.each do |tag| %><span><%= tag == "Browser" ? t("home.browser") : tag %></span><% end %>
+          </div>
+        <% end %>
       <% end %>
-    <% end %>
-  </div>
+    </div>
+  </section>
 <% end %>
+
+<section class="section about" id="about">
+  <header class="section-head">
+    <h2><%= t("home.about.title") %></h2>
+  </header>
+  <div class="panel">
+    <p><%= t("home.about.body") %></p>
+    <p><%= t("home.about.account") %></p>
+    <p class="links"><a href="https://github.com/jokogames"><%= t("home.about.github") %></a></p>
+  </div>
+</section>

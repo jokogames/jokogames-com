@@ -14,32 +14,83 @@
   </head>
 
   <body>
-    <nav class="topbar">
-      <%= link_to "JOKO", root_path, class: "brand" unless current_page?(root_path) %>
-      <div class="user">
-        <% if authenticated? %>
-          <%= link_to current_user.username, account_path %>
-          <%= button_to t("site.sign_out"), session_path, method: :delete, form_class: "inline", class: "link" %>
-        <% else %>
-          <%= link_to t("site.sign_in"), new_session_path %>
-          <%= link_to t("site.sign_up"), new_registration_path, class: "pill" %>
+    <header class="site-header" data-controller="tabs">
+      <div class="bar">
+        <%= link_to root_path, class: "logo", "aria-label": "Joko Games" do %>
+          <span class="mark">JOKO</span><span class="sub">games</span>
         <% end %>
+
+        <nav class="tabs" aria-label="<%= t("nav.label") %>">
+          <% nav_tabs.each do |tab| %>
+            <%= link_to t("nav.#{tab[:key]}"), tab[:href],
+                  class: ("current" if tab[:current]), "aria-current": ("page" if tab[:current]),
+                  data: { tabs_target: "tab", section: tab[:section] } %>
+          <% end %>
+        </nav>
+
+        <div class="side">
+          <div class="lang" aria-label="<%= t("site.language") %>">
+            <% I18n.available_locales.each do |locale| %>
+              <%= button_to locale.to_s.upcase, locale_path(locale), method: :patch,
+                    class: ("current" if locale == I18n.locale), form_class: "inline",
+                    lang: locale, "aria-current": (locale == I18n.locale) %>
+            <% end %>
+          </div>
+          <div class="user">
+            <% if authenticated? %>
+              <%= link_to current_user.username, account_path, class: "who" %>
+              <%= button_to t("site.sign_out"), session_path, method: :delete, form_class: "inline", class: "link" %>
+            <% else %>
+              <%= link_to t("site.sign_in"), new_session_path %>
+              <%= link_to t("site.sign_up"), new_registration_path, class: "pill" %>
+            <% end %>
+          </div>
+        </div>
       </div>
-      <div class="lang" aria-label="<%= t("site.language") %>">
-        <% I18n.available_locales.each do |locale| %>
-          <%= button_to locale.to_s.upcase, locale_path(locale), method: :patch,
-                class: ("current" if locale == I18n.locale), form_class: "inline",
-                lang: locale, "aria-current": (locale == I18n.locale) %>
-        <% end %>
-      </div>
-    </nav>
+    </header>
 
     <main>
       <% flash.each do |type, message| %>
         <p class="flash <%= type %>"><%= message %></p>
       <% end %>
       <%= yield %>
-      <footer>Joko Games · <a href="https://github.com/jokogames">GitHub</a></footer>
     </main>
+
+    <footer class="site-footer">
+      <div class="cols">
+        <div class="about">
+          <%= link_to root_path, class: "logo small" do %><span class="mark">JOKO</span><span class="sub">games</span><% end %>
+          <p><%= t("site.tagline") %></p>
+        </div>
+        <div>
+          <h4><%= t("footer.sections") %></h4>
+          <ul>
+            <% %w[games tools addons].each do |key| %>
+              <li><%= link_to t("nav.#{key}"), root_path(anchor: key) %></li>
+            <% end %>
+          </ul>
+        </div>
+        <div>
+          <h4><%= t("footer.account") %></h4>
+          <ul>
+            <% if authenticated? %>
+              <li><%= link_to t("nav.account"), account_path %></li>
+            <% else %>
+              <li><%= link_to t("site.sign_in"), new_session_path %></li>
+              <li><%= link_to t("site.sign_up"), new_registration_path %></li>
+            <% end %>
+            <li><%= link_to t("footer.activate"), "/activate" %></li>
+          </ul>
+        </div>
+        <div>
+          <h4><%= t("footer.project") %></h4>
+          <ul>
+            <li><%= link_to t("nav.about"), root_path(anchor: "about") %></li>
+            <li><a href="https://github.com/jokogames">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="legal">© <%= Date.current.year %> Joko Games</p>
+    </footer>
   </body>
 </html>
