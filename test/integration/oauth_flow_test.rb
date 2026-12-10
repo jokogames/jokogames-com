@@ -7,7 +7,7 @@ class OauthFlowTest < ActionDispatch::IntegrationTest
 
   setup do
     @client = Doorkeeper::Application.create!(name: "Red Skirmish", uid: "red-skirmish",
-      redirect_uri: "http://127.0.0.1/callback\nhttps://jokogames.com/project-rts/play/",
+      redirect_uri: "http://127.0.0.1/callback\nhttps://jokogames.com/rts/play/",
       scopes: "openid profile email", confidential: false)
     @user = users(:one)
     @verifier = SecureRandom.urlsafe_base64(48)

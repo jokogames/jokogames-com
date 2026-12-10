@@ -24,6 +24,15 @@ en:
     en: "English"
     fr: "Français"
   rate_limited: "Too many attempts. Try again in a few minutes."
+  addons:
+    show:
+      install: "Install"
+      curseforge_lead: "The simplest way: CurseForge installs the addon and keeps it up to date."
+      curseforge: "Open on CurseForge"
+      download: "Download"
+      download_lead: "Or the zip of the latest release, to unpack into World of Warcraft's _retail_/Interface/AddOns folder."
+      github: "Releases on GitHub"
+      source: "Source code on GitHub"
   home:
     sections:
       games: "Games"

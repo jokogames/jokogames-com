@@ -1,5 +1,6 @@
 # Projects shown on the home page, by section. `repo` is the GitHub repository under jokogames,
-# whose latest release the card shows. `href` is the project's page (local path or CurseForge).
+# whose latest release the card shows. `href` is the project's page on this site. An addon's page
+# is /addons/<repo> (AddonsController), which links to its `curseforge` page.
 games:
   - repo: project-mmo
     name: Project MMO
@@ -61,21 +62,24 @@ tools:
 addons:
   - repo: mythic-essentials
     name: Mythic Essentials
-    href: https://www.curseforge.com/wow/addons/mythic-essentials
+    href: /addons/mythic-essentials
+    curseforge: https://www.curseforge.com/wow/addons/mythic-essentials
     tags: [Lua, Retail]
     description:
       en: "Group DPS, key timer and progress, missing flasks and food."
       fr: "DPS du groupe, chrono et progression de la clé, flacons et nourriture manquants."
   - repo: trading-essentials
     name: Trading Essentials
-    href: https://www.curseforge.com/wow/addons/trading-essentials
+    href: /addons/trading-essentials
+    curseforge: https://www.curseforge.com/wow/addons/trading-essentials
     tags: [Lua, Retail]
     description:
       en: "Record of your auctions and stock, with statistics."
       fr: "Historique de vos enchères et de votre stock, avec statistiques."
   - repo: world-quest-essentials
     name: World Quest Essentials
-    href: https://www.curseforge.com/wow/addons/world-quest-essentials
+    href: /addons/world-quest-essentials
+    curseforge: https://www.curseforge.com/wow/addons/world-quest-essentials
     tags: [Lua, Retail]
     description:
       en: "Plain list of the expansion's world quests beside the map."

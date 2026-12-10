@@ -7,7 +7,7 @@
 </header>
 
 <% @sections.each do |section| %>
-  <h2><%= t("home.sections.#{section.key}") %></h2>
+  <h2 id="<%= section.key %>"><%= t("home.sections.#{section.key}") %></h2>
   <div class="grid <%= section.key %>">
     <% section.projects.each do |project| %>
       <%= link_to project.href, class: "card",

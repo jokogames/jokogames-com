@@ -1,0 +1,28 @@
+<% content_for :title, @addon.name %>
+<% content_for :head do %>
+  <meta name="description" content="<%= @addon.description %>">
+  <script src="<%= shared_file_path("joko", format: :js) %>" defer></script>
+<% end %>
+
+<article class="addon addons">
+  <p class="crumb"><%= link_to t("home.sections.addons"), root_path(anchor: "addons") %></p>
+  <h1><%= @addon.name %></h1>
+  <p class="lead"><%= @addon.description %></p>
+  <div class="tags"><% @addon.tags.each do |tag| %><span><%= tag %></span><% end %></div>
+
+  <section class="card">
+    <h3><%= t(".install") %></h3>
+    <p><%= t(".curseforge_lead") %></p>
+    <p><%= link_to t(".curseforge"), @addon.curseforge, class: "pill", rel: "noopener" %></p>
+  </section>
+
+  <section class="card">
+    <h3><%= t(".download") %></h3>
+    <p><%= t(".download_lead") %></p>
+    <div data-joko-downloads data-repo="<%= @addon.repo %>" data-app="<%= @addon.repo %>">
+      <%= link_to t(".github"), "https://github.com/jokogames/#{@addon.repo}/releases" %>
+    </div>
+  </section>
+
+  <p class="source"><%= link_to t(".source"), "https://github.com/jokogames/#{@addon.repo}" %></p>
+</article>

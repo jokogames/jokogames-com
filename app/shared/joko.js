@@ -43,14 +43,17 @@
     return null;
   }
 
-  var lang = chosen() || browser() || "en";
   var root = document.documentElement;
+  // On this site's own pages (data-joko-site) Rails has already picked the language, and its
+  // header's FR/EN buttons carry `lang`: they are left alone.
+  var site = root.hasAttribute("data-joko-site");
+  var lang = site ? pick(root.lang) || "en" : chosen() || browser() || "en";
   root.lang = lang;
 
   // Only the visitor's language shows; set before the body is drawn, so nothing flickers.
   var style = document.createElement("style");
   style.textContent =
-    'html[lang="fr"] body [lang="en"], html[lang="en"] body [lang="fr"] { display: none !important; }' +
+    (site ? "" : 'html[lang="fr"] body [lang="en"], html[lang="en"] body [lang="fr"] { display: none !important; }') +
     ".joko-downloads { width: 100%; border-collapse: collapse; margin: 1rem 0 .5rem; font-size: .92rem; }" +
     ".joko-downloads th { text-align: left; font-weight: 600; opacity: .7; padding: .35rem .5rem; }" +
     ".joko-downloads td { padding: .45rem .5rem; border-top: 1px solid rgba(127, 127, 127, .25); }" +

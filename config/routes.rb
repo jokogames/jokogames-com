@@ -29,6 +29,12 @@ Rails.application.routes.draw do
   # Shared by the projects' pages (/rts/, /mmo/, ...): language switch and downloads.
   get "shared/:name", to: "shared#show", as: :shared_file, constraints: { name: /joko/, format: /js/ }
 
+  # The World of Warcraft addons' pages (config/catalog.yml).
+  get "addons/:repo", to: "addons#show", as: :addon, constraints: { repo: /[a-z0-9-]+/ }
+
+  # Old project addresses whose folder on the machine is gone, so they reach this app.
+  get "project-sensors(/*rest)", to: redirect("/sensors/", status: 301), format: false
+
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check
 end

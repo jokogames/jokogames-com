@@ -24,6 +24,15 @@ fr:
     en: "English"
     fr: "Français"
   rate_limited: "Trop de tentatives. Réessayez dans quelques minutes."
+  addons:
+    show:
+      install: "Installer"
+      curseforge_lead: "Le plus simple : CurseForge installe l'addon et le garde à jour."
+      curseforge: "Ouvrir sur CurseForge"
+      download: "Télécharger"
+      download_lead: "Ou le zip de la dernière version, à décompresser dans le dossier _retail_/Interface/AddOns de World of Warcraft."
+      github: "Versions sur GitHub"
+      source: "Code source sur GitHub"
   home:
     sections:
       games: "Jeux"
