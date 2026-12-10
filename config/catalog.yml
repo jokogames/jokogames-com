@@ -4,35 +4,35 @@
 games:
   - repo: project-mmo
     name: Project MMO
-    href: /project-mmo/
+    href: /mmo/
     tags: [Rust, Bevy, Browser]
     description:
       en: "Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels."
       fr: "MMO spatial dans notre vrai système solaire : un explorateur quitte une immense station baroque en voxels au point L2 Soleil–Terre, avec un mode construction."
   - repo: project-mobile
     name: NEON·FORGE
-    href: /project-mobile/
+    href: /mobile/
     tags: [Rust, Android]
     description:
       en: "Mobile-first networked automation game in a pastel neon open world."
       fr: "Jeu d'automatisation en réseau pensé pour mobile, dans un monde ouvert néon pastel."
   - repo: project-noplay
     name: No Play
-    href: /project-noplay/
+    href: /noplay/
     tags: [Browser]
     description:
       en: "A game you don't play: a tiny being drifts and assimilates the creatures it meets."
       fr: "Un jeu auquel on ne joue pas : un petit être dérive et assimile les créatures qu'il croise."
   - repo: project-racing
     name: Project Racing
-    href: /project-racing/
+    href: /racing/
     tags: [Rust, Bevy]
     description:
       en: "Online multiplayer racing with deliberately geometric graphics."
       fr: "Course multijoueur en ligne aux graphismes volontairement géométriques."
   - repo: project-rts
     name: Red Skirmish
-    href: /project-rts/
+    href: /rts/
     tags: [Rust, Bevy, Browser]
     description:
       en: "Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code."
@@ -54,7 +54,7 @@ tools:
       fr: "Composez une scène et diffusez-la directement sur Twitch."
   - repo: project-sensors
     name: PC Sensors
-    href: /project-sensors/
+    href: /sensors/
     tags: [Rust, Windows]
     description:
       en: "Detailed PC info at a glance, temperatures first."
