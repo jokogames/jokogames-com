@@ -19,10 +19,13 @@ if [ ! -f "$KEY" ]; then
 fi
 pub=$(cat "$KEY.pub")
 echo "==> allowing it on root@$HOST"
-ssh "root@$HOST" "install -d -m 700 /root/.ssh /root/instance_keys \
-    && touch /root/.ssh/authorized_keys \
-    && (grep -qxF '$pub' /root/.ssh/authorized_keys || echo '$pub' >> /root/.ssh/authorized_keys) \
-    && echo '$pub' > /root/instance_keys/jokogames-com-ci.pub"
+# /root/.ssh/instance_keys is the file Scaleway's scw-fetch-ssh-keys merges back
+# into authorized_keys when it regenerates it (at boot): keys only in
+# authorized_keys get dropped then.
+ssh "root@$HOST" "install -d -m 700 /root/.ssh \
+    && touch /root/.ssh/authorized_keys /root/.ssh/instance_keys \
+    && (grep -qxF '$pub' /root/.ssh/instance_keys || echo '$pub' >> /root/.ssh/instance_keys) \
+    && (grep -qxF '$pub' /root/.ssh/authorized_keys || echo '$pub' >> /root/.ssh/authorized_keys)"
 
 echo "==> GitHub secrets of $REPO"
 gh secret set DEPLOY_HOST --repo "$REPO" --body "$HOST"
