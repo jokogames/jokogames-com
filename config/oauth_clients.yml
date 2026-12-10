@@ -5,4 +5,6 @@ red-skirmish:
   name: Red Skirmish
   redirect_uris:
     - http://127.0.0.1/callback
+    - https://jokogames.com/rts/play/
+    # Before the move to /rts/ (2026-12-10); the old address now redirects to the new one.
     - https://jokogames.com/project-rts/play/

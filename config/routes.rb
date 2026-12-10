@@ -26,6 +26,9 @@ Rails.application.routes.draw do
   # The FR/EN switch in the header.
   patch "locale/:locale", to: "locales#update", as: :locale, constraints: { locale: /en|fr/ }
 
+  # Shared by the projects' pages (/rts/, /mmo/, ...): language switch and downloads.
+  get "shared/:name", to: "shared#show", as: :shared_file, constraints: { name: /joko/, format: /js/ }
+
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check
 end
