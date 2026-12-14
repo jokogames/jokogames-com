@@ -1,5 +1,11 @@
 // Shared by every project page of jokogames.com (/rts/, /mmo/, ...) and their /play/ pages, so
-// they all behave alike. Load it in <head>, without defer: <script src="/shared/joko.js"></script>
+// they all behave alike. Load it in <head>, without defer, after the shared stylesheet:
+//   <link rel="stylesheet" href="/shared/joko.css"><script src="/shared/joko.js"></script>
+//
+// Header and footer: the home page's (app/views/layouts/application.html.erb), drawn here into
+//   <header class="site-header" data-joko-header></header> ... <footer class="site-footer" data-joko-footer></footer>
+// The tab of the page's section is lit: <body class="joko-page games"> (or tools, addons). The
+// account links come from /shared/me.json, which says who is signed in on the site.
 //
 // Language: French or English, the same choice as the rest of the site. The `locale` cookie set by
 // the FR/EN switch (here or on the home page) wins, then the browser's language; anything other than
@@ -163,7 +169,10 @@
       return;
     }
     var day = new Date(release.date);
-    document.querySelectorAll("[data-joko-version]").forEach(function (e) { e.textContent = release.tag.replace(/^v/, ""); });
+    document.querySelectorAll("[data-joko-version]").forEach(function (e) {
+      e.textContent = release.tag.replace(/^v/, "");
+      e.hidden = false;
+    });
     document.querySelectorAll("[data-joko-date]").forEach(function (e) {
       e.textContent = day.toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { year: "numeric", month: "long", day: "numeric" });
     });
@@ -216,7 +225,87 @@
     box.appendChild(note);
   }
 
+  // ---- Header and footer -----------------------------------------------------------------------
+  // The same tabs and links as the site's own layout (ApplicationHelper#nav_tabs): keep them alike.
+
+  var TABS = [
+    ["home", "/", "Home", "Accueil"],
+    ["games", "/#games", "Games", "Jeux"],
+    ["tools", "/#tools", "Tools", "Outils"],
+    ["addons", "/#addons", "Addons", "Addons"],
+    ["about", "/#about", "About", "À propos"],
+  ];
+  var me = null;
+  try { me = JSON.parse(sessionStorage.getItem("joko-me")); } catch (e) {}
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var LOGO = '<span class="mark">JOKO</span><span class="sub">games</span>';
+
+  function section() {
+    var m = document.body && document.body.className.match(/\b(games|tools|addons)\b/);
+    return m ? m[1] : null;
+  }
+
+  function fillHeader(box) {
+    var current = section();
+    var tabs = TABS.map(function (tab) {
+      var on = tab[0] === current;
+      return '<a href="' + tab[1] + '"' + (on ? ' class="current" aria-current="page"' : "") + ">" + t(tab[2], tab[3]) + "</a>";
+    }).join("");
+    var langs = ["en", "fr"].map(function (code) {
+      return '<button type="button" data-joko-set-lang="' + code + '"' + (code === lang ? ' class="current" aria-current="true"' : "") +
+        ">" + code.toUpperCase() + "</button>";
+    }).join("");
+    var user = me && me.username
+      ? '<a class="who" href="/account">' + esc(me.username) + "</a>"
+      : '<a href="/login">' + t("Sign in", "Se connecter") + '</a><a class="pill" href="/signup">' + t("Create an account", "Créer un compte") + "</a>";
+    box.innerHTML = '<div class="bar"><a class="logo" href="/" aria-label="Joko Games">' + LOGO + "</a>" +
+      '<nav class="tabs" aria-label="' + t("Sections", "Rubriques") + '">' + tabs + "</nav>" +
+      '<div class="side"><div class="lang" aria-label="' + t("Language", "Langue") + '">' + langs + "</div>" +
+      '<div class="user">' + user + "</div></div></div>";
+  }
+
+  function fillFooter(box) {
+    var account = me && me.username
+      ? '<li><a href="/account">' + t("My account", "Mon compte") + "</a></li>"
+      : '<li><a href="/login">' + t("Sign in", "Se connecter") + '</a></li><li><a href="/signup">' + t("Create an account", "Créer un compte") + "</a></li>";
+    box.innerHTML = '<div class="cols"><div class="about"><a class="logo small" href="/">' + LOGO + "</a>" +
+      "<p>" + t("Games, tools and addons crafted by Claude Opus.", "Jeux, outils et addons créés par Claude Opus.") + "</p></div>" +
+      "<div><h4>" + t("Sections", "Rubriques") + "</h4><ul>" +
+      TABS.slice(1, 4).map(function (tab) { return '<li><a href="' + tab[1] + '">' + t(tab[2], tab[3]) + "</a></li>"; }).join("") +
+      "</ul></div><div><h4>" + t("Account", "Compte") + "</h4><ul>" + account +
+      '<li><a href="/activate">' + t("Connect a device", "Connecter un appareil") + "</a></li></ul></div>" +
+      "<div><h4>Joko Games</h4><ul><li><a href=\"/#about\">" + t("About", "À propos") + '</a></li><li><a href="https://github.com/jokogames">GitHub</a></li></ul></div></div>' +
+      '<p class="legal">© ' + new Date().getFullYear() + " Joko Games</p>";
+  }
+
+  function chrome() {
+    document.querySelectorAll("[data-joko-header]").forEach(fillHeader);
+    document.querySelectorAll("[data-joko-footer]").forEach(fillFooter);
+  }
+
+  // Who is signed in, asked once a visit (the answer is kept for the tab's session).
+  function whoAmI() {
+    if (site || !document.querySelector("[data-joko-header], [data-joko-footer]")) return;
+    fetch("/shared/me.json", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (json) {
+        if (!json) return;
+        var changed = JSON.stringify(json) !== JSON.stringify(me);
+        me = json;
+        try { sessionStorage.setItem("joko-me", JSON.stringify(me)); } catch (e) {}
+        if (changed) chrome();
+      })
+      .catch(function () {});
+  }
+
   function render() {
+    chrome();
     document.querySelectorAll("[data-joko-lang]").forEach(function (button) {
       button.textContent = lang === "fr" ? "EN" : "FR";
       button.title = t("Passer en français", "Switch to English");
@@ -234,11 +323,14 @@
   document.addEventListener("click", function (event) {
     var button = event.target.closest && event.target.closest("[data-joko-lang]");
     if (button) setLang(lang === "fr" ? "en" : "fr");
+    var pick = event.target.closest && event.target.closest("[data-joko-set-lang]");
+    if (pick) setLang(pick.getAttribute("data-joko-set-lang"));
   });
 
   window.Joko = { lang: lang, t: function (en, fr) { return t(en, fr); }, setLang: setLang,
     // For tests: fill the downloads from a given release instead of GitHub's.
     show: function (release) { document.querySelectorAll("[data-joko-downloads]").forEach(function (box) { fillDownloads(box, release); }); } };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
-  else render();
+  function start() { render(); whoAmI(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
