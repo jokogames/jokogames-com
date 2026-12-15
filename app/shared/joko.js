@@ -14,7 +14,7 @@
 // and only the visitor's shows. A <button data-joko-lang></button> becomes the FR/EN switch.
 // Code reads the language from `Joko.lang` ("fr" or "en"), or `Joko.t("en", "fr")`.
 //
-// Downloads: <div data-joko-downloads data-repo="project-rts" data-app="red-skirmish"
+// Downloads: <div data-joko-downloads data-repo="rts" data-app="red-skirmish"
 // data-server="red-server"></div> is filled from the repository's latest GitHub release, whose
 // files are named alike in every project:
 //   <app>-windows-x64-setup.exe, <app>-linux-x64.AppImage, <app>-macos-arm64-setup.pkg  installers
@@ -244,7 +244,7 @@
     });
   }
 
-  var LOGO = '<span class="mark">JOKO</span><span class="sub">games</span>';
+  var LOGO = '<img src="/icon.svg" alt="" width="42" height="42"><span class="mark">Joko Games</span>';
 
   function section() {
     var m = document.body && document.body.className.match(/\b(games|tools|addons)\b/);

@@ -3,40 +3,42 @@
    - the header (logo, section tabs, FR/EN, account) and the footer;
    - a project's page, <body class="joko-page games|tools|addons">: intro band, sections, cards.
    Every rule is scoped to .site-header, .site-footer or .joko-page, so a project page with its own
-   look (Project Racing) can take the header and footer alone. */
+   look (Racing) can take the header and footer alone.
+   The look is quiet on purpose: ink, cream and one accent for the current tab and small marks. The
+   colour comes from the projects, their logos and their pictures. */
 
 .site-header, .site-footer, .joko-page {
-  --bg: #0b0b14;
-  --card: #14141f;
-  --line: #26263a;
-  --text: #ececf4;
-  --muted: #8a8aa3;
-  --pink: #ff8ad8;
-  --cyan: #7ae7ff;
-  --lime: #b6ff8a;
-  --red: #ff7a8a;
+  --bg: #17181b;
+  --card: #1e1f23;
+  --line: #34353a;
+  --text: #f4f1ea;
+  --muted: #a5a29b;
+  --accent: #e8634b;
+  --ok: #9dbf8c;
+  --red: #f2907f;
+  /* The names of the old neon look, which Time still reads. */
+  --pink: var(--accent);
+  --cyan: #cdc9bf;
+  --lime: var(--ok);
   --width: 72rem;
 }
 .site-header *, .site-footer * { box-sizing: border-box; margin: 0; }
 
-/* The logo: JOKO in the site's gradient, "games" under it. */
-.site-header .logo, .site-footer .logo { display: inline-flex; flex-direction: column; line-height: 1; text-decoration: none; }
+/* The logo: the drawing (public/icon.svg), then "Joko Games". */
+.site-header .logo, .site-footer .logo { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
+.site-header .logo img, .site-footer .logo img { width: 2.6rem; height: 2.6rem; display: block; }
 .site-header .logo .mark, .site-footer .logo .mark {
-  font: 900 2.5rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: .06em;
-  background: linear-gradient(90deg, var(--pink), var(--cyan));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font: 700 1.3rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: -.01em;
+  color: var(--text); white-space: nowrap;
 }
-.site-header .logo .sub, .site-footer .logo .sub {
-  align-self: flex-end; font: .78rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: .45em; color: var(--muted); margin-top: .1rem; margin-right: -.45em;
-}
-.site-footer .logo .mark { font-size: 1.5rem; }
+.site-footer .logo .mark { font-size: 1.1rem; }
+.site-footer .logo img { width: 2rem; height: 2rem; }
 
 /* Header: logo on the left, section tabs, then language and account. It sticks to the top. */
 .site-header {
   --header: 5rem;
   position: sticky; top: 0; z-index: 10; min-height: var(--header);
-  background: #0b0b14e6; backdrop-filter: blur(10px);
+  background: #17181bf2; backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text);
 }
@@ -51,7 +53,7 @@
   border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s;
 }
 .site-header .tabs a:hover { color: var(--text); }
-.site-header .tabs a.current { color: var(--text); border-bottom-color: var(--pink); }
+.site-header .tabs a.current { color: var(--text); border-bottom-color: var(--accent); }
 .site-header .side { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .site-header .lang { display: flex; gap: .25rem; }
 .site-header form.inline { display: inline; }
@@ -62,15 +64,16 @@
 .site-header .lang button.current { color: var(--text); border-color: var(--muted); }
 .site-header .user { display: flex; gap: .9rem; align-items: center; font-size: .9rem; white-space: nowrap; }
 .site-header .user a { color: var(--text); text-decoration: none; }
-.site-header .user a.pill { border: 1px solid var(--pink); border-radius: 99px; padding: .3rem .9rem; color: var(--pink); }
-.site-header .user a.pill:hover { background: #ff8ad81a; }
+.site-header .user a.pill { border: 1px solid var(--muted); border-radius: 99px; padding: .3rem .9rem; }
+.site-header .user a.pill:hover { border-color: var(--text); }
 .site-header button.link { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0; }
 
 /* Narrow screens: the tabs get their own scrollable row under the logo. */
 @media (max-width: 860px) {
   .site-header { --header: 7rem; }
   .site-header .bar { flex-wrap: wrap; gap: .5rem 1rem; padding-top: .6rem; }
-  .site-header .logo .mark { font-size: 1.7rem; }
+  .site-header .logo img { width: 2rem; height: 2rem; }
+  .site-header .logo .mark { font-size: 1.1rem; }
   .site-header .tabs { order: 3; flex-basis: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; min-height: 2.6rem; }
   .site-header .tabs a { padding: 0 .7rem; white-space: nowrap; }
   .site-header .side { gap: .6rem; min-width: 0; }
@@ -84,7 +87,7 @@
 
 /* Footer: a few columns of links, then the copyright line. */
 .site-footer {
-  border-top: 1px solid var(--line); background: #08080f; color: var(--muted);
+  border-top: 1px solid var(--line); background: #131416; color: var(--muted);
   font: .9rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 .site-footer .cols {
@@ -103,56 +106,47 @@
 
 body.joko-page {
   margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-  background:
-    radial-gradient(60rem 40rem at 10% -10%, #ff8ad81a, transparent 60%),
-    radial-gradient(50rem 40rem at 110% 10%, #7ae7ff14, transparent 60%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
   font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 html:has(body.joko-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
-.joko-page.games  { --accent: var(--pink); }
-.joko-page.tools  { --accent: var(--cyan); }
-.joko-page.addons { --accent: var(--lime); }
 .joko-page main * { box-sizing: border-box; }
-.joko-page main { width: 100%; max-width: var(--width); margin: 0 auto; padding: 2rem 1.25rem 3rem; flex: 1; }
-.joko-page main a { color: var(--accent); }
+.joko-page main { box-sizing: border-box; width: 100%; max-width: var(--width); margin: 0 auto; padding: 2rem 1.25rem 3rem; flex: 1; }
+.joko-page main a { color: var(--text); text-underline-offset: .2em; text-decoration-color: var(--muted); }
+.joko-page main a:hover { text-decoration-color: var(--accent); }
 
 /* The intro band: where the project sits, its name, what it is, the ways in. */
 .joko-page .intro {
   padding: 2.5rem 2rem; border: 1px solid var(--line); border-radius: 18px;
-  background:
-    radial-gradient(30rem 18rem at 0% 0%, #ff8ad822, transparent 70%),
-    radial-gradient(30rem 18rem at 100% 100%, #7ae7ff1c, transparent 70%),
-    var(--card);
+  background: var(--card);
 }
 .joko-page .crumb { font-size: .85rem; color: var(--muted); }
 .joko-page main .crumb a { color: inherit; text-decoration: none; }
 .joko-page main .crumb a:hover { color: var(--text); }
 .joko-page h1 {
-  margin: .3rem 0 0; font-weight: 900; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: .01em;
-  background: linear-gradient(90deg, var(--pink), var(--cyan));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin: .3rem 0 0; font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -.02em;
 }
 .joko-page .tagline { color: var(--muted); margin: .8rem 0 0; font-size: 1.1rem; max-width: 42rem; }
 .joko-page .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1.6rem; }
 .joko-page .note { color: var(--muted); font-size: .9rem; margin: .9rem 0 0; }
 .joko-page .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1.2rem; }
-.joko-page .tags span {
+.joko-page .tags > span {
   font-size: .72rem; padding: .12rem .5rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted);
 }
-.joko-page .tags .ver { color: var(--accent); border-color: currentColor; font-variant-numeric: tabular-nums; }
+.joko-page .tags .ver { color: var(--text); font-variant-numeric: tabular-nums; }
 
-/* Buttons: the site's gradient, or a quiet outline. */
+/* Buttons: plain cream, or a quiet outline. */
 .joko-page main .button, .joko-page main .btn {
   display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; text-decoration: none;
   border: 0; border-radius: 10px; padding: .65rem 1.3rem; color: var(--bg); cursor: pointer; font-size: 1rem;
-  background: linear-gradient(90deg, var(--pink), var(--cyan));
+  background: var(--text);
 }
+.joko-page main .button:hover, .joko-page main .btn:hover { background: #fff; }
 .joko-page main .button.ghost {
   background: none; color: var(--text); border: 1px solid var(--line);
 }
-.joko-page main .button.ghost:hover { border-color: var(--muted); }
+.joko-page main .button.ghost:hover { background: none; border-color: var(--muted); }
 .joko-page main .button.off { background: none; color: var(--muted); border: 1px solid var(--line); cursor: default; }
 .joko-page main .btn small { color: inherit; opacity: .7; }
 
@@ -165,10 +159,6 @@ html:has(body.joko-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 .joko-page .card {
   position: relative; padding: 1.25rem 1.25rem 1.1rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-}
-.joko-page .card::before {
-  content: ""; position: absolute; left: 1.25rem; top: 0; width: 2.5rem; height: 2px;
-  background: var(--accent); border-radius: 0 0 2px 2px;
 }
 .joko-page .card h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
 .joko-page .card p { color: var(--muted); font-size: .95rem; margin: .5rem 0 0; }
@@ -187,7 +177,7 @@ html:has(body.joko-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 .joko-page .joko-downloads th { color: var(--muted); opacity: 1; font-weight: 500; }
 .joko-page .joko-downloads td { border-top-color: var(--line); }
 .joko-page .joko-note { color: var(--muted); opacity: 1; }
-.joko-page main .joko-file { color: var(--cyan); }
+.joko-page main .joko-file { color: var(--text); }
 
 .joko-page .source { margin-top: 2rem; font-size: .9rem; }
 .joko-page main .source a { color: var(--muted); }

@@ -1,36 +1,37 @@
 # Projects shown on the home page, by section. `repo` is the GitHub repository under jokogames,
 # whose latest release the card shows. `href` is the project's page on this site. An addon's page
-# is /addons/<repo> (AddonsController), which links to its `curseforge` page.
+# is /addons/<repo> (AddonsController), which links to its `curseforge` page. Its logo is
+# public/logos/<repo>.svg, from the repository jokogames/jokogames (logos/).
 games:
-  - repo: project-mmo
-    name: Project MMO
+  - repo: mmo
+    name: MMO
     href: /mmo/
     tags: [Rust, Bevy, Browser]
     description:
       en: "Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels."
       fr: "MMO spatial dans notre vrai système solaire : un explorateur quitte une immense station baroque en voxels au point L2 Soleil–Terre, avec un mode construction."
-  - repo: project-mobile
-    name: NEON·FORGE
-    href: /mobile/
+  - repo: factory
+    name: Factory
+    href: /factory/
     tags: [Rust, Android]
     description:
       en: "Mobile-first networked automation game in a pastel neon open world."
       fr: "Jeu d'automatisation en réseau pensé pour mobile, dans un monde ouvert néon pastel."
-  - repo: project-noplay
+  - repo: noplay
     name: No Play
     href: /noplay/
     tags: [Browser]
     description:
       en: "A game you don't play: a tiny being drifts and assimilates the creatures it meets."
       fr: "Un jeu auquel on ne joue pas : un petit être dérive et assimile les créatures qu'il croise."
-  - repo: project-racing
-    name: Project Racing
+  - repo: racing
+    name: Racing
     href: /racing/
     tags: [Rust, Bevy]
     description:
       en: "Online multiplayer racing with deliberately geometric graphics."
       fr: "Course multijoueur en ligne aux graphismes volontairement géométriques."
-  - repo: project-rts
+  - repo: rts
     name: Red Skirmish
     href: /rts/
     tags: [Rust, Bevy, Browser]
@@ -38,7 +39,7 @@ games:
       en: "Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code."
       fr: "Petit duel de stratégie en temps réel, en ligne ou en solo contre une IA, tout le visuel dessiné par le code."
 tools:
-  - repo: project-adn
+  - repo: adn
     name: ADN
     href: /adn/
     tags: [Rust, Bevy, Browser, Android]
@@ -52,7 +53,7 @@ tools:
     description:
       en: "Compose a scene and stream it straight to Twitch."
       fr: "Composez une scène et diffusez-la directement sur Twitch."
-  - repo: project-sensors
+  - repo: sensors
     name: PC Sensors
     href: /sensors/
     tags: [Rust, Windows]

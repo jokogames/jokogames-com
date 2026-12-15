@@ -10,8 +10,13 @@ class CatalogTest < ActiveSupport::TestCase
   end
 
   test "descriptions follow the current locale" do
-    rts = Catalog.sections.flat_map(&:projects).find { |p| p.repo == "project-rts" }
+    rts = Catalog.sections.flat_map(&:projects).find { |p| p.repo == "rts" }
     I18n.with_locale(:fr) { assert_match "stratégie", rts.description }
-    assert_equal "project-rts", rts.subtitle
+  end
+
+  test "every project has a logo" do
+    Catalog.sections.flat_map(&:projects).each do |project|
+      assert Rails.public_path.join(project.logo.delete_prefix("/")).exist?, "#{project.repo} lacks a logo"
+    end
   end
 end

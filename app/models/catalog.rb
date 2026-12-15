@@ -2,7 +2,7 @@
 class Catalog
   Project = Data.define(:repo, :name, :href, :tags, :descriptions, :curseforge) do
     def description = descriptions.fetch(I18n.locale.to_s) { descriptions.fetch("en") }
-    def subtitle = repo == name.parameterize ? nil : repo
+    def logo = "/logos/#{repo}.svg"
     def local? = href.start_with?("/")
   end
 

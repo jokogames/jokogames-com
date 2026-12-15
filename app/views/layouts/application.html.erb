@@ -8,7 +8,9 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= yield :head %>
+    <meta name="theme-color" content="#17181b">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
@@ -17,7 +19,7 @@
     <header class="site-header" data-controller="tabs">
       <div class="bar">
         <%= link_to root_path, class: "logo", "aria-label": "Joko Games" do %>
-          <span class="mark">JOKO</span><span class="sub">games</span>
+          <img src="/icon.svg" alt="" width="42" height="42"><span class="mark">Joko Games</span>
         <% end %>
 
         <nav class="tabs" aria-label="<%= t("nav.label") %>">
@@ -59,7 +61,7 @@
     <footer class="site-footer">
       <div class="cols">
         <div class="about">
-          <%= link_to root_path, class: "logo small" do %><span class="mark">JOKO</span><span class="sub">games</span><% end %>
+          <%= link_to root_path, class: "logo small" do %><img src="/icon.svg" alt="" width="42" height="42"><span class="mark">Joko Games</span><% end %>
           <p><%= t("site.tagline") %></p>
         </div>
         <div>

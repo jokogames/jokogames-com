@@ -2,6 +2,7 @@
 <% content_for :body_class, "joko-page addons" %>
 <% content_for :head do %>
   <meta name="description" content="<%= @addon.description %>">
+  <link rel="icon" href="<%= @addon.logo %>" type="image/svg+xml">
   <script src="<%= shared_file_path("joko", format: :js) %>" defer></script>
 <% end %>
 

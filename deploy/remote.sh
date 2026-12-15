@@ -13,7 +13,7 @@
 #   service            systemd unit jokogames-com: Puma on 127.0.0.1:$PORT, jobs inside Puma
 #   Apache             /etc/apache2/jokogames-com.conf, Included in the :443 virtual host: every
 #                      path goes to Rails, except top-level folders that exist in the
-#                      DocumentRoot (the games' pages: /project-rts/, /adn/, ...)
+#                      DocumentRoot (the games' pages: /rts/, /adn/, ...)
 #
 # A release that fails its health check is rolled back; Apache's config is tested before reload and
 # the virtual host restored if the test fails.
