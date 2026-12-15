@@ -7,13 +7,15 @@ Rails 8.1, SQLite, Hotwire. Deployed to jokogames.com behind Apache.
 
 ## Develop
 
-```sh
-bundle install
-bin/rails db:prepare
-bin/dev            # http://localhost:3000
-bin/rails test
-bin/rubocop
+```powershell
+./run.ps1 -Debug   # the development server, on http://localhost:3000
+./run.ps1          # the site as in production, without HTTPS nor real e-mails
+./run.ps1 -Test    # the tests
+./run.ps1 -Check   # RuboCop, Brakeman and the audits of the CI
 ```
+
+On Linux and macOS: `./run.sh --debug`, `./run.sh --test`... Gems, database and assets are prepared
+on the way; `-Help` lists the options.
 
 The projects on the home page are listed in `config/catalog.yml`, texts in `config/locales/`.
 

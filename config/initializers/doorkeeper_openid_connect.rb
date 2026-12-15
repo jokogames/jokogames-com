@@ -1,4 +1,7 @@
 Doorkeeper::OpenidConnect.configure do
+  # The endpoints follow the issuer: https, but for a release tried locally (run.ps1).
+  protocol { URI(Oidc.issuer).scheme.to_sym }
+
   issuer { |_resource_owner, _application| Oidc.issuer }
   signing_key Oidc.signing_pem
   signing_algorithm :rs256

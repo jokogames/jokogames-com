@@ -83,4 +83,16 @@ Rails.application.configure do
   config.hosts = [ "jokogames.com", "www.jokogames.com" ]
   # Game servers on this machine read the public keys over loopback (127.0.0.1).
   config.host_authorization = { exclude: ->(request) { request.path.in?(%w[/up /oauth/discovery/keys]) } }
+
+  # A release tried on one's own machine (run.ps1, run.sh): no HTTPS, e-mails written to tmp/mails,
+  # and jobs in the web process. Never set on the server.
+  if ENV["JOKO_LOCAL"] == "1"
+    config.assume_ssl = false
+    config.force_ssl = false
+    config.hosts = [ "localhost", "127.0.0.1" ]
+    config.active_job.queue_adapter = :async
+    config.action_mailer.default_url_options = { host: "localhost", port: ENV.fetch("PORT", 3000).to_i }
+    config.action_mailer.delivery_method = :file
+    config.action_mailer.file_settings = { location: Rails.root.join("tmp/mails") }
+  end
 end
