@@ -59,6 +59,13 @@ tools:
     description:
       en: "Detailed PC info at a glance, temperatures first."
       fr: "Les infos détaillées du PC d'un coup d'œil, températures en tête."
+  - repo: time
+    name: Time
+    href: /time
+    tags: [Rails, Browser]
+    description:
+      en: "Clocks, alarms, timers, calendars and the timeline of your life, saved to your account if you want."
+      fr: "Horloges, réveils, minuteurs, calendriers et la frise de votre vie, gardés sur votre compte si vous voulez."
 addons:
   - repo: mythic-essentials
     name: Mythic Essentials
