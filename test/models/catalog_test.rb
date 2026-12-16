@@ -16,7 +16,7 @@ class CatalogTest < ActiveSupport::TestCase
 
   test "every project has a logo" do
     Catalog.sections.flat_map(&:projects).each do |project|
-      assert Rails.public_path.join(project.logo.delete_prefix("/")).exist?, "#{project.repo} lacks a logo"
+      assert Rails.public_path.join(project.logo.delete_prefix("/").split("?").first).exist?, "#{project.repo} lacks a logo"
     end
   end
 end

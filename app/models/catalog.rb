@@ -2,7 +2,9 @@
 class Catalog
   Project = Data.define(:repo, :name, :href, :tags, :descriptions, :curseforge) do
     def description = descriptions.fetch(I18n.locale.to_s) { descriptions.fetch("en") }
-    def logo = "/logos/#{repo}.svg"
+    # Browsers keep public/ files for a year: the address carries the drawing's digest, so a new
+    # logo shows at once.
+    def logo = "/logos/#{repo}.svg?v=#{Catalog.digest(repo)}"
     def local? = href.start_with?("/")
   end
 
@@ -12,6 +14,10 @@ class Catalog
     @sections ||= YAML.load_file(Rails.root.join("config/catalog.yml")).map do |key, projects|
       Section.new(key: key.to_s, projects: projects.map { |p| build(p) })
     end
+  end
+
+  def self.digest(repo)
+    (@digests ||= {})[repo] ||= Digest::MD5.file(Rails.public_path.join("logos/#{repo}.svg")).hexdigest.first(8)
   end
 
   def self.addon(repo)

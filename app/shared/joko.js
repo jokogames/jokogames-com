@@ -244,7 +244,8 @@
     });
   }
 
-  var LOGO = '<img src="/icon.svg" alt="" width="42" height="42"><span class="mark">Joko Games</span>';
+  // Kept for a year by browsers: raise v, here and in the layout, when the logo is drawn again.
+  var LOGO = '<img src="/icon.svg?v=2" alt="" width="42" height="42"><span class="mark">Joko Games</span>';
 
   function section() {
     var m = document.body && document.body.className.match(/\b(games|tools|addons)\b/);
