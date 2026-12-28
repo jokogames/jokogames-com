@@ -5,31 +5,32 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_response :success
     assert_select "html[lang=en]"
-    assert_select "h2", "Games"
-    assert_select "a.card", Catalog.sections.sum { |s| s.projects.size }
+    assert_select "h2", "Projects"
+    assert_select "a.card", Catalog.projects.size
   end
 
   test "has a site header with the logo and a tab per section, and a footer" do
     get root_path
     assert_select "header.site-header a.logo[href='/']"
-    assert_select "nav.tabs a", 5
+    assert_select "nav.tabs a", 3
     assert_select "nav.tabs a.current[aria-current=page]", "Home"
-    %w[games tools addons about].each do |id|
+    %w[projects about].each do |id|
       assert_select "nav.tabs a[href='/##{id}']"
       assert_select "section##{id}"
     end
     assert_select "footer.site-footer a[href='https://github.com/jokogames']"
   end
 
-  test "lights the Addons tab on an addon's page" do
-    get addon_path(Catalog.addon("mythic-essentials").repo)
-    assert_select "nav.tabs a.current", "Addons"
+  test "shows neither the addons nor the projects left out" do
+    get root_path
+    assert_select "a[href*=addons]", 0
+    %w[factory noplay rts sensors].each { |repo| assert_select "a.card[href='/#{repo}/']", 0 }
   end
 
   test "follows the browser language" do
     get root_path, headers: { "Accept-Language" => "fr-FR,fr;q=0.9,en;q=0.8" }
     assert_select "html[lang=fr]"
-    assert_select "h2", "Jeux"
+    assert_select "h2", "Projets"
   end
 
   test "prefers the weightiest supported language" do

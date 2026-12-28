@@ -17,9 +17,7 @@ en:
   nav:
     label: "Sections"
     home: "Home"
-    games: "Games"
-    tools: "Tools"
-    addons: "Addons"
+    projects: "Projects"
     about: "About"
     account: "My account"
   footer:
@@ -28,7 +26,7 @@ en:
     activate: "Connect a device"
     project: "Joko Games"
   site:
-    tagline: "Games, tools and addons crafted by Claude Opus."
+    tagline: "Games and tools crafted by Claude Opus."
     language: "Language"
     sign_in: "Sign in"
     sign_up: "Create an account"
@@ -37,31 +35,17 @@ en:
     en: "English"
     fr: "Français"
   rate_limited: "Too many attempts. Try again in a few minutes."
-  addons:
-    show:
-      install: "Install"
-      curseforge_lead: "The simplest way: CurseForge installs the addon and keeps it up to date."
-      curseforge: "Open on CurseForge"
-      download: "Download"
-      download_lead: "Or the zip of the latest release, to unpack into World of Warcraft's _retail_/Interface/AddOns folder."
-      github: "Releases on GitHub"
-      source: "Source code on GitHub"
   home:
-    sections:
-      games: "Games"
-      tools: "Tools"
-      addons: "World of Warcraft addons"
-    intros:
-      games: "Play in the browser or download for Windows and Linux. Each game has its page, its releases and its updates."
-      tools: "Small programs for your PC, your streams or your curiosity."
-      addons: "Addons for World of Warcraft Retail, installed from CurseForge."
+    projects:
+      title: "Projects"
+      lead: "Play in the browser, or download. Each project has its page, its releases and its updates."
     hero:
       title: "Games made with code"
-      lead: "Games, tools and addons crafted by Claude Opus. Many play straight in your browser, and one Joko Games account works in all of them."
-      see_games: "See the games"
+      lead: "Games and tools crafted by Claude Opus. Many play straight in your browser, and one Joko Games account works in all of them."
+      see_projects: "See the projects"
     about:
       title: "About"
-      body: "Joko Games gathers small projects written from scratch, mostly in Rust: games to play online or alone, desktop tools and World of Warcraft addons. Each one is open source and ships releases for Windows and Linux."
+      body: "Joko Games gathers small projects written from scratch, mostly in Rust: games to play online or alone, and desktop tools. Each one is open source and ships releases for Windows and Linux."
       account: "A free Joko Games account lets you sign in to every game with the same player name, on the web, on your computer or on your phone."
       github: "Everything is on GitHub"
     browser: "Browser"

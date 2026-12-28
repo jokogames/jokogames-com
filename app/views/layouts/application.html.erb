@@ -67,9 +67,7 @@
         <div>
           <h4><%= t("footer.sections") %></h4>
           <ul>
-            <% %w[games tools addons].each do |key| %>
-              <li><%= link_to t("nav.#{key}"), root_path(anchor: key) %></li>
-            <% end %>
+            <li><%= link_to t("nav.projects"), root_path(anchor: "projects") %></li>
           </ul>
         </div>
         <div>
