@@ -27,9 +27,9 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
     assert_empty cookies[:session_id]
   end
 
-  test "a signed-in player sees their language" do
+  test "a player who had chosen French sees the site in English" do
     sign_in_as users(:two)
     get root_path, headers: { "Accept-Language" => "en" }
-    assert_select "html[lang=fr]"
+    assert_select "html[lang=en]"
   end
 end

@@ -13,6 +13,8 @@
 //   <span lang="en">Play in the browser</span><span lang="fr">Jouer dans le navigateur</span>
 // and only the visitor's shows. A <button data-joko-lang></button> becomes the FR/EN switch.
 // Code reads the language from `Joko.lang` ("fr" or "en"), or `Joko.t("en", "fr")`.
+// For now the site offers English only (OFFERED below): the French texts stay in the pages, hidden,
+// and the cookie is left alone, as the games read it for themselves.
 //
 // Downloads: <div data-joko-downloads data-repo="rts" data-app="red-skirmish"
 // data-server="red-server"></div> is filled from the repository's latest GitHub release, whose
@@ -27,11 +29,13 @@
 (function () {
   "use strict";
   var COOKIE = "locale";
+  // Put "fr" back to offer French again (and in config/application.rb).
+  var OFFERED = ["en"];
 
   function pick(tag) {
     tag = String(tag || "").trim().toLowerCase();
-    if (tag.indexOf("fr") === 0) return "fr";
-    if (tag.indexOf("en") === 0) return "en";
+    var code = tag.slice(0, 2);
+    if (OFFERED.indexOf(code) >= 0) return code;
     return null;
   }
 
@@ -256,7 +260,7 @@
       var on = tab[0] === current;
       return '<a href="' + tab[1] + '"' + (on ? ' class="current" aria-current="page"' : "") + ">" + t(tab[2], tab[3]) + "</a>";
     }).join("");
-    var langs = ["en", "fr"].map(function (code) {
+    var langs = (OFFERED.length > 1 ? OFFERED : []).map(function (code) {
       return '<button type="button" data-joko-set-lang="' + code + '"' + (code === lang ? ' class="current" aria-current="true"' : "") +
         ">" + code.toUpperCase() + "</button>";
     }).join("");
@@ -265,7 +269,7 @@
       : '<a href="/login">' + t("Sign in", "Se connecter") + '</a><a class="pill" href="/signup">' + t("Create an account", "Créer un compte") + "</a>";
     box.innerHTML = '<div class="bar"><a class="logo" href="/" aria-label="Joko Games">' + LOGO + "</a>" +
       '<nav class="tabs" aria-label="' + t("Sections", "Rubriques") + '">' + tabs + "</nav>" +
-      '<div class="side"><div class="lang" aria-label="' + t("Language", "Langue") + '">' + langs + "</div>" +
+      '<div class="side">' + (langs && '<div class="lang" aria-label="' + t("Language", "Langue") + '">' + langs + "</div>") +
       '<div class="user">' + user + "</div></div></div>";
   }
 
@@ -306,6 +310,8 @@
   function render() {
     chrome();
     document.querySelectorAll("[data-joko-lang]").forEach(function (button) {
+      button.hidden = OFFERED.length < 2;
+      if (button.hidden) button.style.display = "none";
       button.textContent = lang === "fr" ? "EN" : "FR";
       button.title = t("Passer en français", "Switch to English");
     });

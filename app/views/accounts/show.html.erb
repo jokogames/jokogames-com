@@ -14,8 +14,10 @@
     <%= render "shared/errors", record: @user %>
     <%= form.label :username %>
     <%= form.text_field :username, required: true, minlength: 3, maxlength: 20, pattern: "[A-Za-z0-9_\\-]+" %>
-    <%= form.label :locale %>
-    <%= form.select :locale, I18n.available_locales.map { |l| [ t("locales.#{l}"), l ] } %>
+    <% if I18n.available_locales.many? %>
+      <%= form.label :locale %>
+      <%= form.select :locale, I18n.available_locales.map { |l| [ t("locales.#{l}"), l ] } %>
+    <% end %>
     <%= form.label :email_address %>
     <%= form.email_field :email_address, required: true, autocomplete: "email" %>
     <%= form.label :password, t(".new_password") %>

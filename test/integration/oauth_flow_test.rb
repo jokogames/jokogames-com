@@ -109,11 +109,11 @@ class OauthFlowTest < ActionDispatch::IntegrationTest
     assert_equal "PlayerOne", verify(response.parsed_body["access_token"])["preferred_username"]
   end
 
-  test "the code page speaks the player's language" do
+  test "the code page opens for a player who had chosen French" do
     sign_in_as users(:one).tap { |u| u.update!(locale: "fr") }
     get "/activate?user_code=ABCD"
     follow_redirect!
-    assert_select "h1", "Connecter un appareil"
+    assert_select "h1", "Connect a device"
     assert_select "input[name=user_code][value=ABCD]"
   end
 

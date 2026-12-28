@@ -13,7 +13,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
         headers: { "Accept-Language" => "fr" }
     end
     user = User.find_by!(email_address: "nova@example.com")
-    assert_equal "fr", user.locale
+    assert_equal "en", user.locale
     assert_not user.confirmed?
     assert_enqueued_email_with AccountMailer, :confirmation, args: [ user ]
     assert_redirected_to account_path

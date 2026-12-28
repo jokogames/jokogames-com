@@ -31,13 +31,15 @@
         </nav>
 
         <div class="side">
-          <div class="lang" aria-label="<%= t("site.language") %>">
-            <% I18n.available_locales.each do |locale| %>
-              <%= button_to locale.to_s.upcase, locale_path(locale), method: :patch,
-                    class: ("current" if locale == I18n.locale), form_class: "inline",
-                    lang: locale, "aria-current": (locale == I18n.locale) %>
-            <% end %>
-          </div>
+          <% if I18n.available_locales.many? %>
+            <div class="lang" aria-label="<%= t("site.language") %>">
+              <% I18n.available_locales.each do |locale| %>
+                <%= button_to locale.to_s.upcase, locale_path(locale), method: :patch,
+                      class: ("current" if locale == I18n.locale), form_class: "inline",
+                      lang: locale, "aria-current": (locale == I18n.locale) %>
+              <% end %>
+            </div>
+          <% end %>
           <div class="user">
             <% if authenticated? %>
               <%= link_to current_user.username, account_path, class: "who" %>

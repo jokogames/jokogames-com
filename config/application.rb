@@ -36,8 +36,10 @@ module JokogamesCom
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    # The site speaks English and French; see Localized for how a visitor's language is picked.
-    config.i18n.available_locales = %i[en fr]
+    # The site speaks English only for now. The French texts are kept (config/locales/fr.yml, the
+    # catalogue, app/shared/joko.js): to offer them again, put fr back here and in joko.js's OFFERED.
+    # See Localized for how a visitor's language is picked.
+    config.i18n.available_locales = %i[en]
     config.i18n.default_locale = :en
     config.i18n.fallbacks = [ :en ]
   end

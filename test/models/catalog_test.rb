@@ -3,15 +3,15 @@ require "test_helper"
 class CatalogTest < ActiveSupport::TestCase
   test "every project has an English and a French description" do
     Catalog.projects.each do |project|
-      I18n.available_locales.each do |locale|
-        assert project.descriptions[locale.to_s].present?, "#{project.repo} lacks #{locale}"
+      %w[en fr].each do |locale|
+        assert project.descriptions[locale].present?, "#{project.repo} lacks #{locale}"
       end
     end
   end
 
-  test "descriptions follow the current locale" do
+  test "descriptions are in the current locale" do
     time = Catalog.projects.find { |p| p.repo == "time" }
-    I18n.with_locale(:fr) { assert_match "Horloges", time.description }
+    assert_match "Clocks", time.description
   end
 
   test "every project has a logo" do

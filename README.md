@@ -1,7 +1,7 @@
 # jokogames.com
 
 The Joko Games website: the project showcase, player accounts, and the single sign-on (OpenID Connect)
-used by every Joko Games game. English and French, picked from the browser or the FR/EN switch.
+used by every Joko Games game. English only for now (the French texts are kept: see `config/application.rb`).
 
 Rails 8.1, SQLite, Hotwire. Deployed to jokogames.com behind Apache.
 

@@ -3,8 +3,10 @@ class ApplicationMailer < ActionMailer::Base
   layout "mailer"
 
   private
-    # Mails go out in the language the player chose, whatever the language of the request.
+    # Mails go out in the language the player chose if the site offers it, whatever the language of
+    # the request.
     def in_locale_of(user, &)
-      I18n.with_locale(user.locale, &)
+      locale = I18n.locale_available?(user.locale) ? user.locale : I18n.default_locale
+      I18n.with_locale(locale, &)
     end
 end

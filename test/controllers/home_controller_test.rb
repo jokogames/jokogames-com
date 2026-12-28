@@ -27,22 +27,18 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     %w[factory noplay rts sensors].each { |repo| assert_select "a.card[href='/#{repo}/']", 0 }
   end
 
-  test "follows the browser language" do
+  test "speaks English only, whatever the browser or an old choice asks for" do
+    cookies[:locale] = "fr"
     get root_path, headers: { "Accept-Language" => "fr-FR,fr;q=0.9,en;q=0.8" }
-    assert_select "html[lang=fr]"
-    assert_select "h2", "Projets"
-  end
-
-  test "prefers the weightiest supported language" do
-    get root_path, headers: { "Accept-Language" => "de;q=1.0,en;q=0.5,fr;q=0.8" }
-    assert_select "html[lang=fr]"
-  end
-
-  test "the language switch wins over the browser" do
-    patch locale_path(:en), headers: { "Accept-Language" => "fr" }
-    assert_redirected_to root_path
-    get root_path, headers: { "Accept-Language" => "fr" }
     assert_select "html[lang=en]"
+    assert_select "h2", "Projects"
+    assert_select ".lang", 0
+  end
+
+  test "the old switch to French leads to the English page" do
+    patch locale_path(:fr)
+    assert_redirected_to root_path
+    assert_nil cookies[:locale]
   end
 
   test "rejects unknown languages" do
