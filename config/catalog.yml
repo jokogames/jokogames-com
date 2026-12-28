@@ -31,10 +31,10 @@
   description:
     en: "Clocks, alarms, timers, calendars and the timeline of your life, saved to your account if you want."
     fr: "Horloges, réveils, minuteurs, calendriers et la frise de votre vie, gardés sur votre compte si vous voulez."
-- repo: adn
-  name: ADN
-  href: /adn/
+- repo: technogenesis
+  name: Technogenesis
+  href: /technogenesis/
   tags: [Rust, Bevy, Browser, Android]
   description:
-    en: "A lab where life forms with a made-up DNA drift, fuse and mutate under random rays. Watch, tune, speed up time."
-    fr: "Un laboratoire où des formes de vie à l'ADN inventé dérivent, fusionnent et mutent sous des rayons aléatoires. Observez, réglez, accélérez le temps."
+    en: "A lab where life forms run on a code written in their DNA: it copies itself, mutates, leaks and spreads. Watch, tune, speed up time."
+    fr: "Un laboratoire où des formes de vie suivent un code écrit dans leur ADN : il se copie, mute, fuit et se propage. Observez, réglez, accélérez le temps."
