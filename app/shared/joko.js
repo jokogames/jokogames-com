@@ -4,8 +4,7 @@
 //
 // Header and footer: the home page's (app/views/layouts/application.html.erb), drawn here into
 //   <header class="site-header" data-joko-header></header> ... <footer class="site-footer" data-joko-footer></footer>
-// The Projects tab is lit on a project page: <body class="joko-page games"> (or tools). The
-// account links come from /shared/me.json, which says who is signed in on the site.
+// The account links come from /shared/me.json, which says who is signed in on the site.
 //
 // Language: French or English, the same choice as the rest of the site. The `locale` cookie set by
 // the FR/EN switch (here or on the home page) wins, then the browser's language; anything other than
@@ -230,13 +229,8 @@
   }
 
   // ---- Header and footer -----------------------------------------------------------------------
-  // The same tabs and links as the site's own layout (ApplicationHelper#nav_tabs): keep them alike.
+  // The same links as the site's own layout: keep them alike.
 
-  var TABS = [
-    ["home", "/", "Home", "Accueil"],
-    ["projects", "/#projects", "Projects", "Projets"],
-    ["about", "/#about", "About", "À propos"],
-  ];
   var me = null;
   try { me = JSON.parse(sessionStorage.getItem("joko-me")); } catch (e) {}
 
@@ -249,26 +243,16 @@
   // Kept for a year by browsers: raise v, here and in the layout, when the logo is drawn again.
   var LOGO = '<img src="/icon.svg?v=2" alt="" width="42" height="42"><span class="mark">Joko Games</span>';
 
-  // A project page, <body class="joko-page games"> or "tools", is under Projects.
-  function section() {
-    return document.body && /\b(games|tools)\b/.test(document.body.className) ? "projects" : null;
-  }
-
   function fillHeader(box) {
-    var current = section();
-    var tabs = TABS.map(function (tab) {
-      var on = tab[0] === current;
-      return '<a href="' + tab[1] + '"' + (on ? ' class="current" aria-current="page"' : "") + ">" + t(tab[2], tab[3]) + "</a>";
-    }).join("");
     var langs = (OFFERED.length > 1 ? OFFERED : []).map(function (code) {
       return '<button type="button" data-joko-set-lang="' + code + '"' + (code === lang ? ' class="current" aria-current="true"' : "") +
         ">" + code.toUpperCase() + "</button>";
     }).join("");
     var user = me && me.username
-      ? '<a class="who" href="/account">' + esc(me.username) + "</a>"
-      : '<a href="/login">' + t("Sign in", "Se connecter") + '</a><a class="pill" href="/signup">' + t("Create an account", "Créer un compte") + "</a>";
+      ? '<a class="account" href="/account" title="' + t("My account", "Mon compte") + '"><span class="initial" aria-hidden="true">' +
+        esc(me.username.charAt(0).toUpperCase()) + '</span><span class="who">' + esc(me.username) + "</span></a>"
+      : '<a class="login" href="/login">' + t("Sign in", "Se connecter") + '</a><a class="register" href="/signup">' + t("Register", "Inscription") + "</a>";
     box.innerHTML = '<div class="bar"><a class="logo" href="/" aria-label="Joko Games">' + LOGO + "</a>" +
-      '<nav class="tabs" aria-label="' + t("Sections", "Rubriques") + '">' + tabs + "</nav>" +
       '<div class="side">' + (langs && '<div class="lang" aria-label="' + t("Language", "Langue") + '">' + langs + "</div>") +
       '<div class="user">' + user + "</div></div></div>";
   }

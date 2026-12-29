@@ -40,6 +40,7 @@
         <small><%= session.ip_address %> · <%= l(session.created_at, format: :short) %></small>
         <% if session == Current.session %>
           <em><%= t(".this_device") %></em>
+          <%= button_to t(".revoke"), session_path, method: :delete, class: "secondary" %>
         <% else %>
           <%= button_to t(".revoke"), account_session_path(session), method: :delete, class: "secondary" %>
         <% end %>

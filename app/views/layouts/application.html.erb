@@ -16,19 +16,11 @@
   </head>
 
   <body class="<%= yield :body_class %>">
-    <header class="site-header" data-controller="tabs">
+    <header class="site-header">
       <div class="bar">
         <%= link_to root_path, class: "logo", "aria-label": "Joko Games" do %>
           <img src="/icon.svg?v=2" alt="" width="42" height="42"><span class="mark">Joko Games</span>
         <% end %>
-
-        <nav class="tabs" aria-label="<%= t("nav.label") %>">
-          <% nav_tabs.each do |tab| %>
-            <%= link_to t("nav.#{tab[:key]}"), tab[:href],
-                  class: ("current" if tab[:current]), "aria-current": ("page" if tab[:current]),
-                  data: { tabs_target: "tab", section: tab[:section] } %>
-          <% end %>
-        </nav>
 
         <div class="side">
           <% if I18n.available_locales.many? %>
@@ -42,11 +34,10 @@
           <% end %>
           <div class="user">
             <% if authenticated? %>
-              <%= link_to current_user.username, account_path, class: "who" %>
-              <%= button_to t("site.sign_out"), session_path, method: :delete, form_class: "inline", class: "link" %>
+              <%= link_to account_path, class: "account", title: t("nav.account") do %><span class="initial" aria-hidden="true"><%= current_user.username.first.upcase %></span><span class="who"><%= current_user.username %></span><% end %>
             <% else %>
-              <%= link_to t("site.sign_in"), new_session_path %>
-              <%= link_to t("site.sign_up"), new_registration_path, class: "pill" %>
+              <%= link_to t("site.sign_in"), new_session_path, class: "login" %>
+              <%= link_to t("site.register"), new_registration_path, class: "register" %>
             <% end %>
           </div>
         </div>
@@ -82,6 +73,10 @@
               <li><%= link_to t("site.sign_up"), new_registration_path %></li>
             <% end %>
             <li><%= link_to t("footer.activate"), "/activate" %></li>
+            <%# Kept away from the header's account button, against a click by mistake. %>
+            <% if authenticated? %>
+              <li><%= button_to t("site.sign_out"), session_path, method: :delete, form_class: "inline", class: "link" %></li>
+            <% end %>
           </ul>
         </div>
         <div>

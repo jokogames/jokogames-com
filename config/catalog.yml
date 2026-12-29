@@ -1,11 +1,12 @@
-# The projects shown on the home page, one list of tiles in this order. `repo` is the GitHub
-# repository under jokogames, whose latest release the card shows. `href` is the project's page on
-# this site. Its logo is public/logos/<repo>.svg, from the repository jokogames/jokogames (logos/).
+# The projects shown on the home page, one thin band each, in this order. `repo` is the GitHub
+# repository under jokogames, whose latest release the band shows. `href` is the project's page on
+# this site. `color`, its logo's, tints the band. Its logo is public/logos/<repo>.svg, from the repository jokogames/jokogames (logos/).
 # Projects left out on purpose keep their own page: factory, noplay, rts, sensors. The World of
 # Warcraft addons are on CurseForge only (config/routes.rb sends their old addresses there).
 - repo: mmo
   name: MMO
   href: /mmo/
+  color: "#2c4a8c"
   tags: [Rust, Bevy, Browser]
   description:
     en: "Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels."
@@ -13,6 +14,7 @@
 - repo: racing
   name: Racing
   href: /racing/
+  color: "#cfdc3c"
   tags: [Rust, Bevy]
   description:
     en: "Online multiplayer racing with deliberately geometric graphics."
@@ -20,6 +22,7 @@
 - repo: direct-cast
   name: Direct Cast
   href: /direct-cast/
+  color: "#b13a6c"
   tags: [Rust, Windows]
   description:
     en: "Compose a scene and stream it straight to Twitch."
@@ -27,6 +30,7 @@
 - repo: time
   name: Time
   href: /time
+  color: "#24777c"
   tags: [Rails, Browser]
   description:
     en: "Clocks, alarms, timers, calendars and the timeline of your life, saved to your account if you want."
@@ -34,6 +38,7 @@
 - repo: technogenesis
   name: Technogenesis
   href: /technogenesis/
+  color: "#6b55ad"
   tags: [Rust, Bevy, Browser, Android]
   description:
     en: "A lab where life forms run on a code written in their DNA: it copies itself, mutates, leaks and spreads. Watch, tune, speed up time."

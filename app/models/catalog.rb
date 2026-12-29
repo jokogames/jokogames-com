@@ -1,6 +1,6 @@
 # The projects listed on the home page, read once from config/catalog.yml.
 class Catalog
-  Project = Data.define(:repo, :name, :href, :tags, :descriptions) do
+  Project = Data.define(:repo, :name, :href, :color, :tags, :descriptions) do
     def description = descriptions.fetch(I18n.locale.to_s) { descriptions.fetch("en") }
     # Browsers keep public/ files for a year: the address carries the drawing's digest, so a new
     # logo shows at once.
@@ -17,7 +17,7 @@ class Catalog
   end
 
   def self.build(attrs)
-    Project.new(repo: attrs["repo"], name: attrs["name"], href: attrs["href"],
+    Project.new(repo: attrs["repo"], name: attrs["name"], href: attrs["href"], color: attrs["color"],
                 tags: attrs["tags"], descriptions: attrs["description"])
   end
   private_class_method :build

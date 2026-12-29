@@ -15,8 +15,6 @@ en:
           expired_user_code: "This code has expired. Ask the game for a new one."
           success: "Your device is connected. You can go back to the game."
   nav:
-    label: "Sections"
-    home: "Home"
     projects: "Projects"
     about: "About"
     account: "My account"
@@ -30,6 +28,7 @@ en:
     language: "Language"
     sign_in: "Sign in"
     sign_up: "Create an account"
+    register: "Register"
     sign_out: "Sign out"
   locales:
     en: "English"
@@ -38,11 +37,6 @@ en:
   home:
     projects:
       title: "Projects"
-      lead: "Play in the browser, or download. Each project has its page, its releases and its updates."
-    hero:
-      title: "Games made with code"
-      lead: "Games and tools crafted by Claude Opus. Many play straight in your browser, and one Joko Games account works in all of them."
-      see_projects: "See the projects"
     about:
       title: "About"
       body: "Joko Games gathers small projects written from scratch, mostly in Rust: games to play online or alone, and desktop tools. Each one is open source and ships releases for Windows and Linux."

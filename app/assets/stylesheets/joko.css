@@ -1,10 +1,10 @@
 /* Joko Games: what every page of jokogames.com shares, this app's and the projects' own static pages
    (/rts/, /mmo/, ...), which load it from /shared/joko.css with /shared/joko.js:
-   - the header (logo, section tabs, FR/EN, account) and the footer;
+   - the header (logo, FR/EN, account) and the footer;
    - a project's page, <body class="joko-page games|tools">: intro band, sections, cards.
    Every rule is scoped to .site-header, .site-footer or .joko-page, so a project page with its own
    look (Racing) can take the header and footer alone.
-   The look is quiet on purpose: ink, cream and one accent for the current tab and small marks. The
+   The look is quiet on purpose: ink, cream and one accent for small marks. The
    colour comes from the projects, their logos and their pictures. */
 
 .site-header, .site-footer, .joko-page {
@@ -34,9 +34,9 @@
 .site-footer .logo .mark { font-size: 1.1rem; }
 .site-footer .logo img { width: 2rem; height: 2rem; }
 
-/* Header: logo on the left, section tabs, then language and account. It sticks to the top. */
+/* Header: logo on the left, language and account on the right. It sticks to the top. */
 .site-header {
-  --header: 5rem;
+  --header: 4.5rem;
   position: sticky; top: 0; z-index: 10; min-height: var(--header);
   background: #17181bf2; backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -46,14 +46,6 @@
   max-width: var(--width); margin: 0 auto; padding: 0 1.25rem;
   min-height: var(--header); display: flex; align-items: center; gap: 2rem;
 }
-.site-header .tabs { display: flex; align-self: stretch; gap: .25rem; }
-.site-header .tabs a {
-  display: flex; align-items: center; padding: 0 .9rem;
-  color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem;
-  border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s, border-color .15s;
-}
-.site-header .tabs a:hover { color: var(--text); }
-.site-header .tabs a.current { color: var(--text); border-bottom-color: var(--accent); }
 .site-header .side { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .site-header .lang { display: flex; gap: .25rem; }
 .site-header form.inline { display: inline; }
@@ -62,28 +54,35 @@
   font: inherit; font-size: .75rem; letter-spacing: .1em; padding: .15rem .5rem; border-radius: 99px; cursor: pointer;
 }
 .site-header .lang button.current { color: var(--text); border-color: var(--muted); }
-.site-header .user { display: flex; gap: .9rem; align-items: center; font-size: .9rem; white-space: nowrap; }
-.site-header .user a { color: var(--text); text-decoration: none; }
-.site-header .user a.pill { border: 1px solid var(--muted); border-radius: 99px; padding: .3rem .9rem; }
-.site-header .user a.pill:hover { border-color: var(--text); }
-.site-header button.link { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0; }
+.site-header .user { display: flex; gap: .6rem; align-items: center; white-space: nowrap; }
+/* The ways in stand out: a plain cream button to register, an outline to sign in or for the account.
+   Signing out is in the footer and on the account page, far from them. */
+.site-header .user a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.25rem;
+  border: 1px solid var(--muted); border-radius: 10px;
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: 1rem;
+}
+.site-header .user a:hover { border-color: var(--text); }
+.site-header .user a.register { background: var(--text); border-color: var(--text); color: var(--bg); }
+.site-header .user a.register:hover { background: #fff; }
+.site-header .user a.account { gap: .65rem; padding: 0 1.1rem 0 .45rem; }
+.site-header .user .initial {
+  width: 1.9rem; height: 1.9rem; border-radius: 7px; display: grid; place-items: center;
+  background: var(--text); color: var(--bg); font-weight: 700;
+}
+.site-header .user .who { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; }
 
-/* Narrow screens: the tabs get their own scrollable row under the logo. */
-@media (max-width: 860px) {
-  .site-header { --header: 7rem; }
-  .site-header .bar { flex-wrap: wrap; gap: .5rem 1rem; padding-top: .6rem; }
-  .site-header .logo img { width: 2rem; height: 2rem; }
-  .site-header .logo .mark { font-size: 1.1rem; }
-  .site-header .tabs { order: 3; flex-basis: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; min-height: 2.6rem; }
-  .site-header .tabs a { padding: 0 .7rem; white-space: nowrap; }
-  .site-header .side { gap: .6rem; min-width: 0; }
-  .site-header .user a:not(.pill):not(.who) { display: none; }
+@media (max-width: 560px) {
+  .site-header .bar { gap: .75rem; padding: 0 1rem; }
+  .site-header .logo { gap: .5rem; }
+  .site-header .logo img { width: 2.1rem; height: 2.1rem; }
+  .site-header .logo .mark { font-size: 1rem; }
+  .site-header .side { gap: .5rem; }
+  .site-header .user { gap: .4rem; }
+  .site-header .user a { padding: 0 .8rem; font-size: .95rem; }
+  .site-header .user .who { max-width: 8rem; }
 }
-@media (max-width: 420px) {
-  .site-header .lang button { padding: .15rem .35rem; }
-  .site-header .user a.pill { padding: .25rem .6rem; font-size: .8rem; }
-  .site-header .tabs a { padding: 0 .55rem; font-size: .9rem; }
-}
+@media (max-width: 345px) { .site-header .logo .mark { display: none; } }
 
 /* Footer: a few columns of links, then the copyright line. */
 .site-footer {
@@ -99,6 +98,8 @@
 .site-footer ul { list-style: none; padding: 0; display: grid; gap: .35rem; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { color: var(--text); }
+.site-footer button.link { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.site-footer button.link:hover { color: var(--text); }
 .site-footer .legal { max-width: var(--width); margin: 0 auto; padding: 1rem 1.25rem 1.5rem; border-top: 1px solid var(--line); font-size: .8rem; }
 @media (max-width: 700px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } .site-footer .about { grid-column: 1 / -1; } }
 
@@ -110,7 +111,7 @@ body.joko-page {
   color: var(--text);
   font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-html:has(body.joko-page) { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+html:has(body.joko-page) { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .joko-page main * { box-sizing: border-box; }
 .joko-page main { box-sizing: border-box; width: 100%; max-width: var(--width); margin: 0 auto; padding: 2rem 1.25rem 3rem; flex: 1; }
 .joko-page main a { color: var(--text); text-underline-offset: .2em; text-decoration-color: var(--muted); }

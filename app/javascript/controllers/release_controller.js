@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// A project card: shows the repository's latest GitHub release, and greys the card out while the
+// A project band: shows the repository's latest GitHub release, and greys the band out while the
 // project's own page is not deployed yet. Releases are cached for an hour per visitor, because the
 // GitHub API allows 60 anonymous requests an hour per address.
 const TTL = 3600e3
@@ -44,7 +44,7 @@ export default class extends Controller {
       .then((r) => { if (!r.ok) throw 0 })
       .catch(() => {
         this.element.classList.add("soon")
-        this.element.querySelector("h3").dataset.soon = this.soonValue
+        this.element.querySelector("h2").dataset.soon = this.soonValue
         this.element.removeAttribute("href")
       })
   }
