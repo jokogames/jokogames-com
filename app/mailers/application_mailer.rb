@@ -1,5 +1,5 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: email_address_with_name("noreply@jokogames.com", "Joko Games")
+  default from: email_address_with_name("contact@jokogames.com", "Joko Games")
   layout "mailer"
 
   private

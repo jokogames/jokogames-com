@@ -57,8 +57,8 @@ Rails.application.configure do
   # Links in e-mails point to the public site.
   config.action_mailer.default_url_options = { host: "jokogames.com", protocol: "https" }
 
-  # E-mails go through Scaleway Transactional Email. Port 2587 because Scaleway blocks the usual
-  # SMTP ports on its servers. The credentials come from the server's environment file.
+  # The mail service comes from the server's environment file: SMTP_ADDRESS, SMTP_PORT and the
+  # credentials. Without the first two, Scaleway Transactional Email, on its port 2587.
   config.action_mailer.delivery_method = :smtp
   config.action_mailer.smtp_settings = {
     address: ENV.fetch("SMTP_ADDRESS", "smtp.tem.scaleway.com"),
