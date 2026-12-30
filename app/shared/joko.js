@@ -1,4 +1,4 @@
-// Shared by every project page of jokogames.com (/rts/, /mmo/, ...) and their /play/ pages, so
+// Shared by every project page of jokogames.com (/rts/, /everfold/, ...) and their /play/ pages, so
 // they all behave alike. Load it in <head>, without defer, after the shared stylesheet:
 //   <link rel="stylesheet" href="/shared/joko.css"><script src="/shared/joko.js"></script>
 //

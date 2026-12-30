@@ -26,7 +26,7 @@ Rails.application.routes.draw do
   # The FR/EN switch in the header.
   patch "locale/:locale", to: "locales#update", as: :locale, constraints: { locale: /en|fr/ }
 
-  # Shared by the projects' pages (/rts/, /mmo/, ...): header, footer and look, language switch,
+  # Shared by the projects' pages (/rts/, /everfold/, ...): header, footer and look, language switch,
   # downloads, and who is signed in.
   get "shared/me", to: "shared#me", as: :shared_me, defaults: { format: :json }, constraints: { format: :json }
   get "shared/:name", to: "shared#show", as: :shared_file, constraints: { name: /joko/, format: /js|css/ }

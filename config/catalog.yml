@@ -3,9 +3,9 @@
 # this site. `color`, its logo's, tints the band. Its logo is public/logos/<repo>.svg, from the repository jokogames/jokogames (logos/).
 # Projects left out on purpose keep their own page: factory, noplay, rts, sensors. The World of
 # Warcraft addons are on CurseForge only (config/routes.rb sends their old addresses there).
-- repo: mmo
-  name: MMO
-  href: /mmo/
+- repo: everfold
+  name: Everfold
+  href: /everfold/
   color: "#2c4a8c"
   tags: [Rust, Bevy, Browser]
   description:
