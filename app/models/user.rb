@@ -12,11 +12,13 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :username, with: ->(u) { u.strip }
+  normalizes :everfold_name, with: ->(n) { n.strip.presence }
 
   validates :email_address, presence: true, uniqueness: true,
     format: { with: URI::MailTo::EMAIL_REGEXP }, length: { maximum: 254 }
   validates :username, presence: true, uniqueness: { case_sensitive: false },
     length: { in: 3..20 }, format: { with: USERNAME_FORMAT }
+  validates :everfold_name, length: { in: Everfold::NAME_LENGTH }, format: { with: Everfold::NAME_FORMAT }, allow_nil: true
   validates :password, length: { in: PASSWORD_LENGTH }, allow_nil: true
   validates :locale, inclusion: { in: LOCALES }
 

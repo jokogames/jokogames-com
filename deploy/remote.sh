@@ -215,6 +215,17 @@ fi
 install -o "$NAME" -g "$NAME" -m 750 deploy/backup.sh "$HOME_DIR/backup.sh"
 printf '17 3 * * * %s %s\n' "$NAME" "$HOME_DIR/backup.sh" > /etc/cron.d/jokogames-com
 
+# --- Everfold figures for the account page ------------------------------------------------------
+
+# Every five minutes, as the game server's own user: the site reads the summary, never the save.
+if id project-mmo >/dev/null 2>&1; then
+    install -d -o project-mmo -g "$NAME" -m 750 /var/lib/jokogames-com
+    install -o root -g root -m 755 deploy/everfold-players.rb /usr/local/lib/everfold-players.rb
+    everfold="$RUBY_PREFIX/bin/ruby /usr/local/lib/everfold-players.rb /home/project-mmo/data/galaxy-0.json /var/lib/jokogames-com/everfold-players.json"
+    printf "*/5 * * * * project-mmo %s\n" "$everfold" > /etc/cron.d/jokogames-com-everfold
+    runuser -u project-mmo -- $everfold || echo "warning: no Everfold figures for the account page" >&2
+fi
+
 # Keep the three newest releases (the live one always stays).
 live=$(readlink "$APP/current")
 ls -1dt /home/jokogames-com/app/releases/* | tail -n +4 | while read -r old; do

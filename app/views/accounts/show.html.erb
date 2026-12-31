@@ -8,6 +8,9 @@
   </section>
 <% end %>
 
+<%= render "games", user: @user, everfold_name: @user.everfold_name_in_database,
+      everfold: @everfold, apps: @apps %>
+
 <section class="panel">
   <h2><%= t(".profile") %></h2>
   <%= form_with model: @user, url: account_path, method: :patch, class: "form" do |form| %>

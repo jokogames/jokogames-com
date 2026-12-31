@@ -50,6 +50,7 @@ fr:
         password_confirmation: "Répétez le mot de passe"
         current_password: "Mot de passe actuel"
         locale: "Langue"
+        everfold_name: "Votre nom dans Everfold"
   sessions:
     new:
       title: "Connexion"
@@ -90,6 +91,19 @@ fr:
     update:
       updated: "Votre mot de passe est changé. Connectez-vous avec."
   accounts:
+    games:
+      title: "Vos jeux"
+      playing_as: "Vous jouez sous le nom %{name}."
+      unknown: "Personne ne joue encore sous le nom %{name} sur le serveur en ligne. Un nouveau joueur apparaît ici en quelques minutes."
+      quests: "Quêtes accomplies"
+      ore: "Minerai rapporté"
+      photons: "Photons"
+      merit: "Mérite"
+      bases: "Bases"
+      ships: "Vos vaisseaux :"
+      name_hint: "Exactement comme vous l'écrivez dans le jeu, majuscules comprises. Laissez vide pour ne rien afficher."
+      show: "Enregistrer"
+      signed_in: "Connecté avec votre compte depuis le %{first}, la dernière fois le %{last}."
     show:
       title: "Mon compte"
       hello: "Bonjour %{name}"

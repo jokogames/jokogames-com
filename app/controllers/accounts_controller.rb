@@ -1,6 +1,8 @@
-# The player's own account: name, language, address, password, signed-in devices, deletion.
+# The player's own account: their games, name, language, address, password, signed-in devices, deletion.
 # Changing the address or the password, or deleting the account, asks for the current password.
 class AccountsController < ApplicationController
+  before_action :load_games, only: :show
+
   def show
     @user = current_user
   end
@@ -10,7 +12,7 @@ class AccountsController < ApplicationController
     if sensitive_change? && !@user.authenticate(params.dig(:user, :current_password).to_s)
       @user.assign_attributes(account_params)
       @user.errors.add(:current_password, :invalid)
-      return render :show, status: :unprocessable_content
+      return refuse
     end
 
     email_changed = account_params[:email_address].present? && account_params[:email_address].strip.downcase != @user.email_address
@@ -19,7 +21,7 @@ class AccountsController < ApplicationController
       @user.sessions.where.not(id: Current.session.id).destroy_all if account_params[:password].present?
       redirect_to account_path, notice: t(".updated")
     else
-      render :show, status: :unprocessable_content
+      refuse
     end
   end
 
@@ -34,8 +36,19 @@ class AccountsController < ApplicationController
   end
 
   private
+    def load_games
+      name = current_user.everfold_name_in_database
+      @everfold = Everfold.player(name) if name
+      @apps = ConnectedApp.of(current_user)
+    end
+
+    def refuse
+      load_games
+      render :show, status: :unprocessable_content
+    end
+
     def account_params
-      @account_params ||= params.expect(user: %i[ username locale email_address password password_confirmation ])
+      @account_params ||= params.expect(user: %i[ username locale everfold_name email_address password password_confirmation ])
         .reject { |key, value| %w[password password_confirmation].include?(key) && value.blank? }
     end
 

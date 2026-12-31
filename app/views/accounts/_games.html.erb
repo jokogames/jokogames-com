@@ -1,0 +1,41 @@
+<%# What the player does in the Joko games: Everfold's figures, then the apps they signed in to. %>
+<section class="panel" id="games">
+  <h2><%= t(".title") %></h2>
+  <ul class="games">
+    <li>
+      <img src="/logos/everfold.svg" alt="" width="44" height="44">
+      <div>
+        <h3><%= link_to "Everfold", "/everfold/" %></h3>
+        <% if everfold_name.present? %>
+          <% if everfold %>
+            <p><%= t(".playing_as", name: everfold_name) %></p>
+            <dl class="figures">
+              <% %i[ quests ore photons merit bases ].each do |figure| %>
+                <div><dt><%= t(".#{figure}") %></dt><dd><%= number_with_delimiter(everfold.public_send(figure)) %></dd></div>
+              <% end %>
+            </dl>
+            <% if everfold.ships.any? %><p><%= t(".ships") %> <%= everfold.ships.to_sentence %></p><% end %>
+          <% else %>
+            <p><%= t(".unknown", name: everfold_name) %></p>
+          <% end %>
+        <% end %>
+        <%= form_with model: user, url: account_path, method: :patch, class: "form", id: "everfold_form" do |form| %>
+          <%= form.label :everfold_name, id: nil %>
+          <%= form.text_field :everfold_name, maxlength: Everfold::NAME_LENGTH.max, autocomplete: "off" %>
+          <small><%= t(".name_hint") %></small>
+          <%= form.submit t(".show") %>
+        <% end %>
+      </div>
+    </li>
+    <% apps.each do |app| %>
+      <li>
+        <% if app.logo %><img src="<%= app.logo %>" alt="" width="44" height="44"><% end %>
+        <div>
+          <h3><%= link_to_if app.href, app.name, app.href %></h3>
+          <p><%= t(".signed_in", first: l(app.first_at.to_date, format: :long), last: l(app.last_at.to_date, format: :long)) %></p>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+</section>
+

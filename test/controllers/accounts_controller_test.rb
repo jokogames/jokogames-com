@@ -18,6 +18,50 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", /PlayerOne/
   end
 
+  test "the page shows the player's Everfold figures" do
+    with_everfold("PlayerOne" => { ore: 1200, photons: 100, merit: 3, quests: 2, ships: [ "Remorqueur" ], bases: 1 }) do
+      patch account_path, params: { user: { everfold_name: " PlayerOne " } }
+      assert_redirected_to account_path
+      assert_equal "PlayerOne", @user.reload.everfold_name
+      get account_path
+      assert_select "#games dd", "1,200"
+      assert_select "#games p", /Remorqueur/
+
+      patch account_path, params: { user: { everfold_name: "Nobody" } }
+      get account_path
+      assert_select "#games dl", false
+      assert_select "#games p", /Nobody plays as Nobody/
+
+      patch account_path, params: { user: { everfold_name: "" } }
+      assert_nil @user.reload.everfold_name
+    end
+  end
+
+  test "a name Everfold would refuse is refused" do
+    patch account_path, params: { user: { everfold_name: "no spaces" } }
+    assert_response :unprocessable_content
+    assert_nil @user.reload.everfold_name
+  end
+
+  test "the page works without the summary of Everfold" do
+    @user.update!(everfold_name: "PlayerOne")
+    get account_path
+    assert_response :success
+  end
+
+  test "the page shows the apps signed in to, the player's own only" do
+    app = Doorkeeper::Application.create!(uid: "red-skirmish", name: "Red Skirmish", redirect_uri: "http://127.0.0.1/callback",
+                                          scopes: "openid", confidential: false)
+    token = { application: app, scopes: "openid", expires_in: 3600 }
+    Doorkeeper::AccessToken.create!(**token, resource_owner_id: users(:two).id)
+    get account_path
+    assert_select "#games a", text: "Red Skirmish", count: 0
+
+    Doorkeeper::AccessToken.create!(**token, resource_owner_id: @user.id)
+    get account_path
+    assert_select "#games a[href='/rts/']", "Red Skirmish"
+  end
+
   test "renaming needs no password" do
     patch account_path, params: { user: { username: "PlayerUno", locale: "fr" } }
     assert_redirected_to account_path
@@ -66,4 +110,25 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
     assert_not User.exists?(@user.id)
   end
+
+  private
+    # The real script makes the summary, from a small save.
+    def with_everfold(players)
+      Dir.mktmpdir do |dir|
+        save, summary = File.join(dir, "galaxy.json"), File.join(dir, "players.json")
+        ships = players.flat_map do |name, player|
+          player[:ships].map { |ship| { name: ship, owner: name, base: false } } +
+            Array.new(player[:bases]) { { name: "Base", owner: name, base: true } }
+        end
+        File.write(save, {
+          players: players.transform_values { |p| p.slice(:ore, :photons, :merit).merge(quests_done: Array.new(p[:quests], "quest"), bot: false) },
+          ships: ships.each_with_index.to_h { |ship, i| [ i, ship ] }
+        }.to_json)
+        assert system(RbConfig.ruby, Rails.root.join("deploy/everfold-players.rb").to_s, save, summary)
+        ENV["EVERFOLD_PLAYERS_PATH"] = summary
+        yield
+      ensure
+        ENV.delete("EVERFOLD_PLAYERS_PATH")
+      end
+    end
 end

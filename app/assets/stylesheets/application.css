@@ -122,6 +122,14 @@ button.secondary { background: none; color: var(--text); border: 1px solid var(-
 input.danger { background: var(--red); }
 .links { margin-top: 1.2rem; font-size: .9rem; color: var(--muted); }
 .errors { color: var(--red); margin: 0 0 .5rem; padding-left: 1.1rem; font-size: .9rem; }
+.games { list-style: none; padding: 0; display: grid; gap: 1.4rem; }
+.games li { display: flex; gap: 1rem; align-items: flex-start; }
+.games li > div { flex: 1; min-width: 0; }
+.games h3 { margin: 0 0 .2rem; }
+.games p { margin: .2rem 0; color: var(--muted); overflow-wrap: anywhere; }
+.figures { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: .7rem 0; }
+.figures dt { font-size: .78rem; color: var(--muted); }
+.figures dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
 .devices { list-style: none; padding: 0; display: grid; gap: .6rem; }
 .devices li { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
 .devices small { color: var(--muted); }
