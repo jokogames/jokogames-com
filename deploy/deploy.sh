@@ -34,7 +34,8 @@ echo "==> packing $(git rev-parse --short HEAD) as $version"
 git archive --format=tar --prefix=jokogames-com/ HEAD | tar -x -C "$stage"
 (
     umask 077
-    printf 'SMTP_USERNAME="%s"\nSMTP_PASSWORD="%s"\n' "${SMTP_USERNAME:-}" "${SMTP_PASSWORD:-}" \
+    . deploy/env-line.sh
+    { env_line SMTP_USERNAME "${SMTP_USERNAME:-}"; env_line SMTP_PASSWORD "${SMTP_PASSWORD:-}"; } \
         > "$stage/jokogames-com/deploy/secrets.env"
 )
 tar -C "$stage" -czf "$stage/jokogames-com.tar.gz" jokogames-com

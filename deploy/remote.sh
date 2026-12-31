@@ -60,9 +60,10 @@ command -v sqlite3 >/dev/null || apt-get install -y -q sqlite3
 touch "$ENV_FILE"
 chown root:"$NAME" "$ENV_FILE"
 chmod 640 "$ENV_FILE"
+. "$SRC/deploy/env-line.sh"
 set_env() { # KEY VALUE: replaces or appends KEY="VALUE"
     grep -v "^$1=" "$ENV_FILE" > "$ENV_FILE.new" || true
-    printf '%s="%s"\n' "$1" "$2" >> "$ENV_FILE.new"
+    env_line "$1" "$2" >> "$ENV_FILE.new"
     chown root:"$NAME" "$ENV_FILE.new"
     chmod 640 "$ENV_FILE.new"
     mv -f "$ENV_FILE.new" "$ENV_FILE"

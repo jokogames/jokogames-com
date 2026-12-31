@@ -59,6 +59,8 @@ jobs:
         run: bin/rails db:test:prepare
         env:
           RAILS_ENV: test
+      - name: Passwords survive the environment file
+        run: sh deploy/test-env-line.sh
       - name: Run the tests
         run: bin/rails test
         env:
