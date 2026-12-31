@@ -267,7 +267,7 @@
       '<li><a href="/#projects">' + t("Projects", "Projets") + "</a></li>" +
       "</ul></div><div><h4>" + t("Account", "Compte") + "</h4><ul>" + account +
       '<li><a href="/activate">' + t("Connect a device", "Connecter un appareil") + "</a></li></ul></div>" +
-      "<div><h4>Joko Games</h4><ul><li><a href=\"/#about\">" + t("About", "À propos") + '</a></li><li><a href="https://github.com/jokogames">GitHub</a></li></ul></div></div>' +
+      '<div><h4>Joko Games</h4><ul><li><a href="https://github.com/jokogames">GitHub</a></li></ul></div></div>' +
       '<p class="legal">© ' + new Date().getFullYear() + " Joko Games</p>";
   }
 

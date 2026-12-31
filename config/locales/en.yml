@@ -16,7 +16,6 @@ en:
           success: "Your device is connected. You can go back to the game."
   nav:
     projects: "Projects"
-    about: "About"
     account: "My account"
   footer:
     sections: "Sections"
@@ -37,11 +36,6 @@ en:
   home:
     projects:
       title: "Projects"
-    about:
-      title: "About"
-      body: "Joko Games gathers small projects written from scratch, mostly in Rust: games to play online or alone, and desktop tools. Each one is open source and ships releases for Windows and Linux."
-      account: "A free Joko Games account lets you sign in to every game with the same player name, on the web, on your computer or on your phone."
-      github: "Everything is on GitHub"
     browser: "Browser"
     soon: "soon"
     latest_release: "Latest release"

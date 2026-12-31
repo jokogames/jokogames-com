@@ -16,7 +16,6 @@ fr:
           success: "Votre appareil est connecté. Vous pouvez retourner au jeu."
   nav:
     projects: "Projets"
-    about: "À propos"
     account: "Mon compte"
   footer:
     sections: "Rubriques"
@@ -37,11 +36,6 @@ fr:
   home:
     projects:
       title: "Projets"
-    about:
-      title: "À propos"
-      body: "Joko Games rassemble des petits projets écrits de zéro, surtout en Rust : des jeux à jouer en ligne ou en solo, et des outils pour le PC. Tous sont open source et publient des versions pour Windows et Linux."
-      account: "Un compte Joko Games gratuit permet de se connecter à tous les jeux avec le même nom de joueur, sur le web, sur l'ordinateur ou sur le téléphone."
-      github: "Tout est sur GitHub"
     browser: "Navigateur"
     soon: "bientôt"
     latest_release: "Dernière version"

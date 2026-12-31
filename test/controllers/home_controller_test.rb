@@ -15,7 +15,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "header.site-header nav", 0
     assert_select "header.site-header a.login[href='/login']", "Sign in"
     assert_select "header.site-header a.register[href='/signup']", "Register"
-    %w[projects about].each { |id| assert_select "section##{id}" }
+    assert_select "section#projects"
+    assert_select "#about, a[href*='#about']", 0
     assert_select "footer.site-footer a[href='https://github.com/jokogames']"
     assert_select "footer.site-footer form[action='/login']", 0
   end

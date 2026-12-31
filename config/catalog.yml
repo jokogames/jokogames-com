@@ -28,7 +28,7 @@
     en: "Compose a scene and stream it straight to Twitch."
     fr: "Composez une scène et diffusez-la directement sur Twitch."
 - repo: time
-  name: Time
+  name: Time Utilities
   href: /time
   color: "#24777c"
   tags: [Rails, Browser]

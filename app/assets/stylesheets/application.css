@@ -42,7 +42,6 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .section-head { margin-bottom: 1.2rem; }
 .section-head h2 { font-size: 1.5rem; letter-spacing: .01em; }
 .section-head p { color: var(--muted); margin-top: .25rem; }
-.about .panel p + p { margin-top: .7rem; }
 
 /* Home page: one thin pastel band per project, edge to edge, one on the other. */
 main:has(> #projects) { max-width: none; padding: 0 0 3rem; }
@@ -78,6 +77,22 @@ main:has(> #projects) > .flash { margin-block: 1rem; }
   .band p { grid-column: 2 / 4; grid-row: 2; font-size: .88rem; line-height: 1.4;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .band .tags span:not(.ver) { display: none; }
+}
+
+/* On a computer the home page fits in the window: the bands share the height left between the header
+   and a footer of one line. Smaller windows scroll. */
+@media (min-width: 861px) {
+  main:has(> #projects) { display: flex; flex-direction: column; padding: 0; }
+  #projects, .bands { flex: 1; display: flex; flex-direction: column; }
+  .bands .band { flex: 1 0 auto; min-height: 4.5rem; padding-block: .5rem; }
+  body:has(#projects) .site-footer { position: relative; }
+  body:has(#projects) .site-footer .cols { display: flex; justify-content: flex-end; gap: 1.5rem; padding-block: .6rem; }
+  body:has(#projects) .site-footer :is(.about, h4) { display: none; }
+  body:has(#projects) .site-footer ul { display: flex; gap: 1.5rem; }
+  body:has(#projects) .site-footer .legal {
+    position: absolute; inset-block: 0; left: max(0px, calc((100% - var(--width)) / 2));
+    display: flex; align-items: center; padding-block: 0; border: 0;
+  }
 }
 
 /* Account pages. */
