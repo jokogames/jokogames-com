@@ -1,13 +1,6 @@
 # Games allowed to sign players in. Applied on every deploy by `bin/rails oauth:sync_clients`.
 # `uid` is the client_id the game sends; games are public clients (no secret) and use PKCE.
 # Native builds redirect to http://127.0.0.1:<any port>/callback; browser builds to their /play/ page.
-red-skirmish:
-  name: Red Skirmish
-  redirect_uris:
-    - http://127.0.0.1/callback
-    - https://jokogames.com/rts/play/
-    # Before the move to /rts/ (2026-12-10); the old address now redirects to the new one.
-    - https://jokogames.com/project-rts/play/
 time:
   name: Time
   redirect_uris:

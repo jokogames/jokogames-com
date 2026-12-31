@@ -1,5 +1,5 @@
 /* Joko Games: what every page of jokogames.com shares, this app's and the projects' own static pages
-   (/rts/, /everfold/, ...), which load it from /shared/joko.css with /shared/joko.js:
+   (/everfold/, /racing/, ...), which load it from /shared/joko.css with /shared/joko.js:
    - the header (logo, FR/EN, account) and the footer;
    - a project's page, <body class="joko-page games|tools">: intro band, sections, cards.
    Every rule is scoped to .site-header, .site-footer or .joko-page, so a project page with its own

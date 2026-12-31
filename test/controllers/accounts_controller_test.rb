@@ -50,16 +50,25 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "the page shows the apps signed in to, the player's own only" do
-    app = Doorkeeper::Application.create!(uid: "red-skirmish", name: "Red Skirmish", redirect_uri: "http://127.0.0.1/callback",
+    app = Doorkeeper::Application.create!(uid: "time", name: "Time", redirect_uri: "http://127.0.0.1/callback",
                                           scopes: "openid", confidential: false)
     token = { application: app, scopes: "openid", expires_in: 3600 }
     Doorkeeper::AccessToken.create!(**token, resource_owner_id: users(:two).id)
     get account_path
-    assert_select "#games a", text: "Red Skirmish", count: 0
+    assert_select "#games a[href='/time']", count: 0
 
     Doorkeeper::AccessToken.create!(**token, resource_owner_id: @user.id)
     get account_path
-    assert_select "#games a[href='/rts/']", "Red Skirmish"
+    assert_select "#games a[href='/time']", "Time Utilities"
+  end
+
+  test "a retired app is left out" do
+    app = Doorkeeper::Application.create!(uid: "red-skirmish", name: "Red Skirmish", redirect_uri: "http://127.0.0.1/callback",
+                                          scopes: "openid", confidential: false)
+    Doorkeeper::AccessToken.create!(application: app, scopes: "openid", expires_in: 3600, resource_owner_id: @user.id)
+    get account_path
+    assert_response :success
+    assert_select "#games h3", text: "Red Skirmish", count: 0
   end
 
   test "renaming needs no password" do

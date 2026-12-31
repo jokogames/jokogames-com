@@ -26,7 +26,7 @@ Rails.application.routes.draw do
   # The FR/EN switch in the header.
   patch "locale/:locale", to: "locales#update", as: :locale, constraints: { locale: /en|fr/ }
 
-  # Shared by the projects' pages (/rts/, /everfold/, ...): header, footer and look, language switch,
+  # Shared by the projects' pages (/everfold/, /racing/, ...): header, footer and look, language switch,
   # downloads, and who is signed in.
   get "shared/me", to: "shared#me", as: :shared_me, defaults: { format: :json }, constraints: { format: :json }
   get "shared/:name", to: "shared#show", as: :shared_file, constraints: { name: /joko/, format: /js|css/ }
@@ -34,9 +34,6 @@ Rails.application.routes.draw do
   # The World of Warcraft addons are on CurseForge only: their old pages lead there.
   get "addons/:repo", to: redirect("https://www.curseforge.com/wow/addons/%{repo}", status: 301),
                       constraints: { repo: /mythic-essentials|trading-essentials|world-quest-essentials/ }
-
-  # Old project addresses whose folder on the machine is gone, so they reach this app.
-  get "project-sensors(/*rest)", to: redirect("/sensors/", status: 301), format: false
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   get "up" => "rails/health#show", as: :rails_health_check

@@ -1,4 +1,4 @@
-# Files the projects' own pages load from the site (/rts/, /everfold/, ... are static pages served by
+# Files the projects' own pages load from the site (/everfold/, /racing/, ... are static pages served by
 # Apache): /shared/joko.css and /shared/joko.js, the site's header, footer and page look, their
 # language switch and download table. Cached for an hour only, unlike public/ (a year), so a change
 # reaches every page the same day. No sign-in, no browser check.

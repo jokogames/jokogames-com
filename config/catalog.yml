@@ -1,8 +1,7 @@
 # The projects shown on the home page, one thin band each, in this order. `repo` is the GitHub
 # repository under jokogames, whose latest release the band shows. `href` is the project's page on
 # this site. `color`, its logo's, tints the band. Its logo is public/logos/<repo>.svg, from the repository jokogames/jokogames (logos/).
-# Projects left out on purpose keep their own page: factory, noplay, rts, sensors. The World of
-# Warcraft addons are on CurseForge only (config/routes.rb sends their old addresses there).
+# The World of Warcraft addons are on CurseForge only (config/routes.rb sends their old addresses there).
 - repo: everfold
   name: Everfold
   href: /everfold/

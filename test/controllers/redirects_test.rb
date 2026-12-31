@@ -13,10 +13,4 @@ class RedirectsTest < ActionDispatch::IntegrationTest
     get "/addons/nothing-here"
     assert_response :not_found
   end
-
-  test "the old PC Sensors address leads to the new one" do
-    get "/project-sensors/"
-    assert_redirected_to "/sensors/"
-    assert_response :moved_permanently
-  end
 end

@@ -1,4 +1,4 @@
-// Shared by every project page of jokogames.com (/rts/, /everfold/, ...) and their /play/ pages, so
+// Shared by every project page of jokogames.com (/everfold/, /racing/, ...) and their /play/ pages, so
 // they all behave alike. Load it in <head>, without defer, after the shared stylesheet:
 //   <link rel="stylesheet" href="/shared/joko.css"><script src="/shared/joko.js"></script>
 //
@@ -15,8 +15,8 @@
 // For now the site offers English only (OFFERED below): the French texts stay in the pages, hidden,
 // and the cookie is left alone, as the games read it for themselves.
 //
-// Downloads: <div data-joko-downloads data-repo="rts" data-app="red-skirmish"
-// data-server="red-server"></div> is filled from the repository's latest GitHub release, whose
+// Downloads: <div data-joko-downloads data-repo="<repo>" data-app="<app>"
+// data-server="<server>"></div> is filled from the repository's latest GitHub release, whose
 // files are named alike in every project:
 //   <app>-windows-x64-setup.exe, <app>-linux-x64.AppImage, <app>-macos-arm64-setup.pkg  installers
 //                                                                                      (they update)
